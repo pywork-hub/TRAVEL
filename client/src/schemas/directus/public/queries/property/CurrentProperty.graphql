@@ -1,0 +1,114 @@
+#import "../../../fragments/image/Image.graphql"
+#import "../../../fragments/date/Date.graphql"
+#import "../../../fragments/room/Room.graphql"
+#import "../../../fragments/user/User.graphql"
+#import "../../../fragments/review/Review.graphql"
+#import "../../../fragments/accordion/Accordion.graphql"
+
+query CurrentProperty(
+	$slug: String!
+	$currentMonth: GraphQLStringOrFloat!
+	$currentYear: GraphQLStringOrFloat!
+	$nextYear: GraphQLStringOrFloat!
+	$now: String!
+) {
+	properties(filter: { slug: { _eq: $slug }, paid_until: { _gte: $now } }) {
+		id
+		name
+		description
+		average_rating
+		arrival_func {
+			hour
+			minute
+		}
+		departure_func {
+			hour
+			minute
+		}
+		accept_children
+		accept_animals
+		accept_smoking
+		prepayment
+		cancellation_policy
+		location {
+			full_address
+			lat
+			lng
+		}
+		banner {
+			...Image
+		}
+		files {
+			directus_files_id {
+				...Image
+			}
+		}
+		category {
+			name_singular
+			name_plural
+			slug
+		}
+		direction {
+			id
+			short_heading
+			slug
+		}
+		owner {
+			...User
+		}
+		rooms(limit: 10, offset: 0) {
+			...Room
+			prices(filter: { year: { _gte: $currentYear } }, sort: "month") {
+				price
+				month
+				year
+			}
+		}
+		allRooms: rooms {
+			name
+			prices(
+				filter: {
+					_or: [
+						{ year: { _eq: $currentYear }, month: { _gte: $currentMonth } }
+						{ year: { _eq: $nextYear } }
+					]
+				}
+				sort: ["year", "month"]
+			) {
+				price
+				month
+				year
+			}
+		}
+		rooms_func {
+			count
+		}
+		features {
+			property_features_item_id {
+				name
+				icon
+				group_id {
+					name
+				}
+			}
+		}
+		reviews(filter: { status: { _eq: "published" } }, limit: 5, offset: 0) {
+			...Review
+		}
+		faq {
+			...Accordion
+		}
+		updated_at_func {
+			...Date
+		}
+	}
+	reviews_aggregated(filter: { status: { _eq: "published" } }, limit: 1) {
+		count {
+			rating
+		}
+	}
+	categories {
+		name_plural
+		slug
+	}
+}

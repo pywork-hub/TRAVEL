@@ -1,0 +1,38 @@
+.select {
+	@apply relative;
+
+	&.opened .toggle {
+		@apply border-b-0 rounded-b-none;
+
+		> svg {
+			@apply rotate-180;
+		}
+	}
+}
+.toggle {
+	@apply relative w-full flex items-center gap-3 justify-between;
+	border-radius: inherit;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6 transition-transform;
+	}
+}
+.box {
+	@apply overflow-hidden;
+
+	> span {
+		@apply text-ellipsis;
+	}
+}
+.options {
+	@apply animate-fade w-full absolute left-0 right-0 z-1 overflow-y-auto bg-white overflow-auto;
+	border-bottom-left-radius: inherit;
+	border-bottom-right-radius: inherit;
+}
+.button {
+	@apply w-full flex items-center;
+
+	> span {
+		@apply text-ellipsis;
+	}
+}

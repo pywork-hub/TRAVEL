@@ -1,0 +1,32 @@
+#import "../../../fragments/property/Property.graphql"
+
+query Direction(
+	$propertyId: GraphQLStringOrFloat!
+	$directionId: ID!
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$now: String!
+) {
+	directions_by_id(id: $directionId) {
+		slug
+		properties(
+			limit: 20
+			filter: { id: { _neq: $propertyId }, paid_until: { _gte: $now } }
+			sort: "created_at"
+		) {
+			...Property
+			prices(
+				filter: { year: { _eq: $year }, month: { _eq: $month } }
+				sort: "price"
+				limit: 1
+			) {
+				price
+			}
+		}
+		allProperties: properties(
+			filter: { id: { _neq: $propertyId }, paid_until: { _gte: $now } }
+		) {
+			id
+		}
+	}
+}

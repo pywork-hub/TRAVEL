@@ -1,0 +1,143 @@
+.section {
+	@apply pt-4;
+}
+.box {
+	@apply p-10 border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.top,
+.bottom {
+	@apply flex items-start justify-between gap-10;
+}
+.head {
+	@apply flex items-center gap-6 mb-6;
+}
+.heading {
+	@apply font-semibold;
+	font-size: 32px;
+}
+.badge {
+	@apply py-1.5 pl-5 pr-6 flex items-center gap-2 rounded-full font-semibold bg-blue text-white;
+	font-size: 14px;
+
+	> svg {
+		width: 18px;
+		height: 18px;
+	}
+}
+.location {
+	@apply flex items-center gap-3.5 mb-8;
+}
+.terms {
+	@apply text-right;
+	color: #4a4a4a;
+}
+.updated {
+	@apply mb-4;
+}
+.address {
+	@apply font-medium;
+}
+.open {
+	@apply whitespace-nowrap font-semibold text-blue;
+}
+.tabs {
+	@apply flex items-start gap-8;
+}
+.link {
+	@apply flex items-center gap-2.5 font-medium;
+	color: #4a4a4a;
+
+	> svg {
+		@apply w-6 h-6 stroke-blue;
+	}
+}
+.buttons {
+	@apply flex items-end gap-5;
+}
+.share > svg,
+.favorite > svg {
+	@apply w-6 h-6 stroke-blue;
+}
+.favorite {
+	@apply whitespace-nowrap flex items-center gap-2.5 font-medium;
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #326bff;
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 24px;
+	}
+	.box {
+		font-size: 15px;
+	}
+	.badge {
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.top {
+		@apply flex-col gap-5 mb-6;
+	}
+	.location {
+		@apply mb-0;
+	}
+	.terms {
+		@apply text-left flex items-center gap-6;
+	}
+	.updated {
+		@apply mb-0;
+	}
+	.tabs {
+		@apply overflow-auto;
+	}
+}
+
+@media (max-width: 1000px) {
+	.box {
+		@apply p-7;
+	}
+	.head {
+		@apply flex-col-reverse items-start gap-4 mb-3;
+	}
+	.heading {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 800px) {
+	.location {
+		@apply flex-col items-start gap-2.5;
+	}
+}
+
+@media (max-width: 600px) {
+	.box {
+		@apply p-6;
+	}
+	.heading {
+		font-size: 20px;
+	}
+	.terms {
+		@apply flex-wrap gap-y-2.5;
+	}
+	.tabs {
+		@apply w-full;
+	}
+	.bottom {
+		@apply flex-col items-start gap-5;
+	}
+}

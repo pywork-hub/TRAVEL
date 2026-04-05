@@ -1,0 +1,91 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.box {
+	@apply w-full max-h-full p-10 bg-white overflow-auto;
+	max-width: 700px;
+	border-radius: 10px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-5;
+}
+.close {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.comment {
+	@apply py-4 px-7 border;
+	font-size: 15px;
+	min-height: 250px;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.submit {
+	@apply btn-blue w-fit mt-5 mx-auto font-medium rounded-full;
+	min-width: 210px;
+	height: 50px;
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+.rating {
+	@apply mb-4;
+}
+.stars {
+	@apply flex gap-1.5;
+}
+.star {
+	> svg {
+		@apply w-7 h-7 fill-transparent transition-colors;
+		stroke-width: 1.5px;
+		stroke: #ffa202;
+	}
+
+	&.filled > svg,
+	&:hover > svg {
+		fill: #ffa202;
+	}
+}
+
+@media (max-width: 600px) {
+	.head {
+		@apply mb-4;
+	}
+	.heading {
+		font-size: 18px;
+	}
+	.box {
+		@apply py-6 px-8;
+	}
+	.form {
+		font-size: 14px;
+	}
+	.comment {
+		@apply py-3 px-4;
+		font-size: 14px;
+	}
+	.submit {
+		@apply mt-3;
+		font-size: 15px;
+	}
+	.star {
+		> svg {
+			@apply w-6 h-6;
+		}
+	}
+}

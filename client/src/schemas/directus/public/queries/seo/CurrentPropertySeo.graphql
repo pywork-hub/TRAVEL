@@ -1,0 +1,9 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query CurrentPropertySeo($slug: String!, $now: String!) {
+	properties(filter: { slug: { _eq: $slug }, paid_until: { _gte: $now } }) {
+		seo {
+			...Seo
+		}
+	}
+}

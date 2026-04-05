@@ -1,0 +1,90 @@
+.wrapper {
+	@apply flex items-center justify-between gap-10;
+	padding-top: 60px;
+}
+.logo > svg {
+	width: 180px;
+}
+.box {
+	@apply flex items-center gap-7 font-medium;
+}
+.favorite {
+	@apply flex items-center gap-2;
+
+	> svg {
+		@apply w-6 h-6;
+		stroke-width: 1.5px;
+		stroke: #326bff;
+	}
+}
+.account,
+.auth {
+	@apply btn-blue px-10 rounded-full;
+	height: 50px;
+
+	> svg {
+		@apply hidden;
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		padding-top: 40px;
+		font-size: 15px;
+	}
+	.account,
+	.auth {
+		@apply h-12 px-8;
+	}
+}
+
+@media (max-width: 600px) {
+	.wrapper {
+		@apply pt-7 gap-5;
+		font-size: 14px;
+	}
+	.logo > svg {
+		width: 150px;
+	}
+	.box {
+		@apply gap-4;
+	}
+	.favorite {
+		> span {
+			@apply hidden;
+		}
+
+		> svg {
+			@apply w-7 h-7;
+		}
+	}
+	.account,
+	.auth {
+		@apply px-6;
+	}
+}
+
+@media (max-width: 400px) {
+	.wrapper {
+		@apply pt-6;
+		font-size: 14px;
+	}
+	.box {
+		@apply gap-3.5;
+	}
+	.favorite > svg {
+		@apply w-6 h-6;
+	}
+	.account,
+	.auth {
+		@apply w-11 h-11 p-0;
+
+		> span {
+			@apply hidden;
+		}
+
+		> svg {
+			@apply block w-6 h-6;
+		}
+	}
+}

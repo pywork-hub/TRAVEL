@@ -1,0 +1,50 @@
+.section {
+	@apply py-16;
+
+	+ .section {
+		@apply pt-0;
+	}
+}
+.heading {
+	@apply font-semibold mb-5;
+	font-size: 32px;
+}
+.review {
+	box-shadow: 0 0 5px 0 rgba(50, 107, 255, 0.3);
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 30px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 25px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.review {
+		@apply border;
+		box-shadow: none;
+		border-color: #e9e9e9;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 400px) {
+	.section {
+		@apply py-14;
+	}
+	.heading {
+		@apply mb-2 leading-md;
+		font-size: 20px;
+	}
+}

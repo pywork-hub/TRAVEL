@@ -1,0 +1,8 @@
+mutation UpdatePrices($input: [UpdatePriceInput!]!) {
+	updatePrices(input: $input) {
+		room
+		year
+		month
+		price
+	}
+}

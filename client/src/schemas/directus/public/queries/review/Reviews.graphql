@@ -1,0 +1,14 @@
+#import "../../../fragments/review/Review.graphql"
+
+query Reviews($propertyId: GraphQLStringOrFloat!, $limit: Int!, $offset: Int!) {
+	reviews(
+		filter: {
+			property: { id: { _eq: $propertyId } }
+			status: { _eq: "published" }
+		}
+		limit: $limit
+		offset: $offset
+	) {
+		...Review
+	}
+}

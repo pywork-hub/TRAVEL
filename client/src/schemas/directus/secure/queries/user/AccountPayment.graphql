@@ -1,0 +1,18 @@
+#import "../../../fragments/property/AccountProperty.graphql"
+
+query AccountPayment($userEmail: String!, $offset: Int!) {
+	properties(
+		filter: { owner: { email: { _eq: $userEmail } } }
+		offset: $offset
+		limit: 20
+		sort: "created_at"
+	) {
+		...AccountProperty
+	}
+	allProperties: properties(
+		filter: { owner: { email: { _eq: $userEmail } } }
+		sort: "created_at"
+	) {
+		id
+	}
+}

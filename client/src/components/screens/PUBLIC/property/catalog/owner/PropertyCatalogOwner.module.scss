@@ -1,0 +1,174 @@
+.owner {
+	@apply p-10 bg-blue/10;
+	border-radius: 20px;
+}
+.box {
+	@apply flex items-center gap-6 mb-7;
+}
+.avatar {
+	@apply relative rounded-full border border-white/50;
+	min-width: 70px;
+	max-width: 70px;
+	min-height: 70px;
+	max-height: 70px;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.name {
+	@apply font-semibold mb-1;
+	font-size: 18px;
+}
+.date {
+	@apply flex items-center gap-2;
+	font-size: 15px;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6 stroke-blue;
+	}
+}
+.note {
+	@apply w-full text-center py-3 px-10 font-medium rounded-full bg-white mb-5;
+	font-size: 14px;
+}
+.contacts {
+	@apply flex flex-col items-start gap-3.5;
+}
+.contact,
+.icons,
+.telegram,
+.max,
+.whatsapp,
+.website {
+	@apply flex items-center gap-3;
+}
+.method,
+.website {
+	@apply font-medium;
+	font-size: 17px;
+}
+.telegram,
+.max,
+.whatsapp,
+.website {
+	@apply transition-colors;
+
+	> svg {
+		@apply w-8 h-8 rounded-full;
+	}
+}
+.phone {
+	> svg {
+		@apply w-6 h-6 stroke-none;
+		fill: #403636;
+	}
+
+	&:hover {
+		color: #403636;
+	}
+}
+.telegram {
+	> svg {
+		fill: #039be5;
+	}
+
+	&:hover {
+		color: #039be5;
+	}
+}
+.max {
+	> svg {
+		fill: #9069af;
+	}
+
+	&:hover {
+		color: #9069af;
+	}
+}
+.whatsapp {
+	> svg {
+		fill: #00a757;
+	}
+
+	&:hover {
+		color: #00a757;
+	}
+}
+.website {
+	@apply transition-colors;
+
+	> svg {
+		@apply stroke-blue;
+	}
+
+	&:hover {
+		@apply text-blue;
+	}
+}
+
+@media (max-width: 1500px) {
+	.owner {
+		width: calc(50% - 12px);
+	}
+}
+
+@media (max-width: 1200px) {
+	.name {
+		font-size: 17px;
+	}
+	.method,
+	.website {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.owner {
+		@apply w-full;
+	}
+}
+
+@media (max-width: 500px) {
+	.owner {
+		@apply p-7;
+	}
+	.box {
+		@apply flex-col items-center gap-3 text-center;
+	}
+	.name {
+		@apply mb-2;
+	}
+	.note {
+		@apply px-5;
+		border-radius: 15px;
+	}
+	.avatar {
+		min-width: 150px;
+		max-width: 150px;
+		min-height: 150px;
+		max-height: 150px;
+	}
+	.telegram,
+	.max,
+	.whatsapp,
+	.website {
+		> svg {
+			@apply w-6 h-6;
+		}
+	}
+	.phone > svg {
+		@apply w-5 h-5;
+	}
+	.date {
+		@apply flex-col-reverse items-center;
+	}
+	.contacts {
+		@apply items-center;
+	}
+	.method,
+	.website {
+		font-size: 15px;
+	}
+}

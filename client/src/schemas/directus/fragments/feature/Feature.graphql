@@ -1,0 +1,7 @@
+fragment Feature on property_features {
+	name
+	items {
+		name
+		slug
+	}
+}

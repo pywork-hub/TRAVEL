@@ -1,0 +1,23 @@
+.rating {
+	@apply items-center;
+}
+.rating,
+.items {
+	@apply flex flex-col gap-2;
+}
+.average {
+	@apply font-semibold;
+	font-size: 14px;
+}
+.item {
+	@apply relative w-2.5 h-5 flex items-end border bg-transparent rounded-full;
+
+	> span {
+		@apply w-full absolute;
+		width: calc(100% + 2px);
+		bottom: -1px;
+		left: -1px;
+		right: -1px;
+		border-radius: inherit;
+	}
+}

@@ -1,0 +1,25 @@
+.field {
+	@apply w-full;
+}
+.label,
+.error {
+	@apply block;
+}
+.label {
+	@apply mb-2.5;
+	font-size: 15px;
+}
+.error {
+	@apply block pointer-events-none mb-1.5;
+	font-size: 12px;
+	color: #ff4141;
+}
+.input {
+	@apply w-full;
+}
+
+@media (max-width: 800px) {
+	.label {
+		font-size: 14px;
+	}
+}

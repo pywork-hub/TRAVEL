@@ -1,0 +1,111 @@
+.section {
+	padding-top: 190px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-12;
+}
+.box {
+	@apply w-full;
+	max-width: 840px;
+}
+.heading {
+	@apply font-semibold leading-sm mb-3;
+	font-size: 36px;
+}
+.description {
+	font-size: 24px;
+}
+.badge {
+	@apply whitespace-nowrap outline-to-right px-12 flex items-center justify-center font-medium rounded-full;
+	height: 50px;
+	font-size: 18px;
+}
+.advantages {
+	@apply flex gap-6;
+}
+.advantage {
+	max-width: calc(100% / 3 - 16px);
+}
+
+@media (max-width: 1500px) {
+	.section {
+		padding-top: 110px;
+	}
+	.head {
+		@apply mb-10;
+	}
+	.heading {
+		font-size: 30px;
+	}
+	.description {
+		font-size: 21px;
+	}
+	.badge {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.head {
+		@apply gap-8 mb-8;
+	}
+	.heading {
+		font-size: 25px;
+	}
+	.description {
+		font-size: 19px;
+	}
+	.badge {
+		font-size: 16px;
+	}
+	.advantages {
+		@apply flex-col gap-3;
+	}
+	.advantage {
+		@apply max-w-full;
+	}
+}
+
+@media (max-width: 1000px) {
+	.section {
+		@apply pt-20;
+	}
+}
+
+@media (max-width: 800px) {
+	.head {
+		@apply flex-col items-start gap-6 mb-3.5;
+	}
+	.heading {
+		font-size: 22px;
+	}
+	.description {
+		font-size: 17px;
+	}
+	.badge {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 400px) {
+	.section {
+		@apply pt-16;
+	}
+	.head {
+		@apply gap-5;
+	}
+	.heading,
+	.description {
+		@apply leading-md;
+	}
+	.heading {
+		@apply mb-2;
+		font-size: 20px;
+	}
+	.description {
+		font-size: 16px;
+	}
+	.badge {
+		@apply px-8;
+	}
+}

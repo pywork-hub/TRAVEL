@@ -1,0 +1,64 @@
+.advantage {
+	@apply outline-to-left w-full p-6 flex items-start gap-10 leading-lg;
+	border-radius: 20px;
+}
+.heading {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.number {
+	@apply flex items-center justify-center bg-blue text-white;
+	min-width: 55px;
+	max-width: 55px;
+	min-height: 55px;
+	max-height: 55px;
+	font-size: 32px;
+	border-radius: 10px;
+}
+
+@media (max-width: 1500px) {
+	.advantage {
+		@apply gap-5;
+	}
+	.heading {
+		font-size: 17px;
+	}
+	.number {
+		min-width: 50px;
+		max-width: 50px;
+		min-height: 50px;
+		max-height: 50px;
+		font-size: 25px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.advantage {
+		@apply flex-row-reverse justify-end;
+	}
+	.heading {
+		@apply -mt-1.5;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 16px;
+	}
+	.description {
+		font-size: 15px;
+	}
+	.number {
+		min-width: 45px;
+		max-width: 45px;
+		min-height: 45px;
+		max-height: 45px;
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 400px) {
+	.advantage {
+		@apply flex-col-reverse gap-4;
+	}
+}

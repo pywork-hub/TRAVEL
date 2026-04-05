@@ -1,0 +1,9 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query CurrentDirectionSeo($slug: String!) {
+	directions(filter: { slug: { _eq: $slug } }) {
+		seo {
+			...Seo
+		}
+	}
+}

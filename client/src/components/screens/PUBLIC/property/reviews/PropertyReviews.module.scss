@@ -1,0 +1,102 @@
+.box {
+	@apply p-10 border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.top {
+	@apply flex items-start justify-between gap-10;
+}
+.head {
+	@apply flex items-center gap-3.5;
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.average {
+	@apply py-0.5 px-2.5 font-medium bg-blue text-white;
+	border-radius: 3px;
+}
+.button {
+	@apply h-12 btn-blue px-8 font-medium rounded-full;
+
+	> svg {
+		@apply hidden;
+	}
+}
+.more {
+	@apply btn-blue w-fit px-10 mt-6 mx-auto font-medium rounded-full gap-2.5;
+	min-width: 250px;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+.reviews {
+	@apply pt-8;
+}
+.review {
+	box-shadow: 0 0 5px rgba(50, 107, 255, 0.3);
+
+	& + .review {
+		@apply mt-8;
+	}
+}
+
+@media (max-width: 1500px) {
+	.box {
+		@apply p-8;
+	}
+	.heading {
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.heading {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 800px) {
+	.button,
+	.more,
+	.average {
+		font-size: 15px;
+	}
+	.button {
+		@apply px-6;
+	}
+}
+
+@media (max-width: 600px) {
+	.reviews {
+		@apply pt-6;
+	}
+	.top {
+		@apply items-center;
+	}
+	.box {
+		@apply p-6;
+	}
+	.button {
+		@apply h-10 px-5;
+		font-size: 14px;
+		border-radius: 10px;
+
+		> span {
+			@apply hidden;
+		}
+
+		> svg {
+			@apply block w-5 h-5;
+		}
+	}
+}

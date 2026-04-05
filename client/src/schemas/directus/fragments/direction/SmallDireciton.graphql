@@ -1,0 +1,12 @@
+#import "../image/Image.graphql"
+
+fragment SmallDirection on directions {
+	short_heading
+	slug
+	small_poster {
+		...Image
+	}
+	properties_func {
+		count
+	}
+}

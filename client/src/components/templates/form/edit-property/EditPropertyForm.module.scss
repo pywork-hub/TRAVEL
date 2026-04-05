@@ -1,0 +1,230 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.box {
+	@apply w-full max-h-full p-10 bg-white overflow-auto;
+	max-width: 1800px;
+	border-radius: 10px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-5;
+}
+.close {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.heading,
+.title {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.submit {
+	@apply btn-blue w-fit mt-5 mx-auto font-medium rounded-full;
+	min-width: 260px;
+	height: 50px;
+
+	.loader {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6;
+		border-width: 3px;
+	}
+}
+.query {
+	@apply flex items-center justify-center;
+	height: 500px;
+
+	.loader {
+		@apply min-w-10 max-w-10 min-h-10 max-h-10;
+		border-width: 5px;
+	}
+}
+.loader {
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+.title {
+	@apply mb-3.5;
+}
+.form {
+	@apply animate-fade flex flex-col gap-5;
+}
+.group {
+	@apply p-8;
+	border-radius: 10px;
+	background-color: #f0f0f0;
+}
+.subgroup {
+	@apply py-8 px-11 bg-white;
+	border-radius: 10px;
+}
+.fields {
+	@apply w-full flex flex-col gap-4;
+}
+.input,
+.toggle,
+.button {
+	@apply py-4 px-7;
+}
+.input,
+.toggle {
+	@apply border;
+	font-size: 15px;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.button {
+	@apply w-full text-left text-ellipsis;
+}
+.toggle {
+	@apply bg-white;
+}
+.textarea {
+	@apply py-4 px-7 border;
+	font-size: 15px;
+	min-height: 150px;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.location {
+	@apply w-full relative;
+}
+.list,
+.locations {
+	@apply flex flex-col border;
+	max-height: 294px;
+	border-color: #dedddd;
+	border-bottom-left-radius: 5px;
+	border-bottom-right-radius: 5px;
+}
+.list {
+	max-height: 294px;
+}
+.locations {
+	@apply animate-fade w-full absolute z-1 bg-white;
+}
+.suggested {
+	border-bottom-width: 0;
+	border-bottom-right-radius: 0;
+	border-bottom-left-radius: 0;
+}
+.item + .item > .button {
+	@apply border-t;
+	border-top-color: #dedddd;
+}
+.upload {
+	@apply flex flex-col;
+}
+.media {
+	@apply w-full h-full border flex items-center justify-center bg-white;
+	border-radius: 20px;
+	border-color: #d9d9d9;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+
+	> label {
+		@apply bg-transparent;
+
+		> svg {
+			@apply hidden;
+		}
+	}
+
+	&:hover {
+		@apply border-blue transition-colors;
+
+		.empty {
+			@apply text-blue transition-colors;
+		}
+	}
+}
+.images {
+	@apply flex gap-5;
+	height: 600px;
+}
+.poster {
+	min-width: 500px;
+	max-width: 500px;
+}
+.files {
+	@apply flex flex-wrap gap-4;
+}
+.file {
+	@apply aspect-square;
+	min-width: calc(25% - 12px);
+	max-width: calc(25% - 12px);
+}
+.banner {
+	@apply w-full;
+}
+.empty {
+	@apply flex items-center gap-2.5;
+	font-size: 18px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.features {
+	@apply grid flex-wrap gap-3.5;
+	grid-template-columns: repeat(3, 1fr);
+}
+.checkbox {
+	@apply flex items-center gap-2.5;
+}
+.radio {
+	@apply w-5 h-5 bg-white;
+
+	&:checked,
+	&:hover {
+		@apply border-black;
+	}
+
+	&:checked::after {
+		@apply h-2.5 top-0.5 left-1.5 border-black;
+		width: 5px;
+		border-width: 0 2px 2px 0;
+	}
+}
+.number,
+.remove {
+	@apply min-w-14 max-w-14 min-h-14 max-h-14 flex items-center justify-center;
+}
+.number {
+	@apply font-semibold bg-gray-50;
+	font-size: 30px;
+	border-radius: 5px;
+}
+.bundle {
+	@apply flex flex-col gap-5;
+}
+.block {
+	@apply flex items-start gap-4;
+}
+.add,
+.remove {
+	border-radius: 5px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.add {
+	@apply btn-blue w-fit h-12 mx-auto px-7 gap-2 mt-3;
+}
+.remove {
+	@apply text-white;
+	background-color: red;
+}
+.row {
+	@apply flex gap-4;
+}

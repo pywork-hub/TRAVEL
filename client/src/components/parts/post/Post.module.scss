@@ -1,0 +1,89 @@
+.post {
+	@apply w-full flex;
+}
+.link {
+	@apply relative w-full;
+	border-radius: 20px;
+
+	> img {
+		@apply image-like-bg -z-1;
+		border-radius: inherit;
+	}
+}
+.badge {
+	@apply absolute top-8 right-8 flex items-center gap-2.5 py-1 px-3 font-semibold border border-solid rounded-full text-white;
+	font-size: 14px;
+	border-color: #b8b8b8;
+	background-color: rgba(89, 89, 89, 0.3);
+	backdrop-filter: blur(8px);
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.box {
+	@apply w-full h-full flex flex-col justify-end p-8 text-white;
+	border-radius: inherit;
+	background-image: linear-gradient(
+		to bottom,
+		rgba(17, 17, 17, 0) 53%,
+		#111 100%
+	);
+}
+.name {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.excerpt {
+	@apply leading-lg mb-3;
+}
+.action {
+	@apply flex items-center justify-end gap-2.5;
+}
+.note {
+	font-size: 12px;
+
+	> p:first-child {
+		@apply font-semibold;
+	}
+}
+.pulse {
+	@apply min-w-9 max-w-9 min-h-9 max-h-9 flex items-center justify-center rounded-full bg-blue;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+
+@media (max-width: 1500px) {
+	.name {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.box {
+		@apply p-6;
+	}
+}
+
+@media (max-width: 800px) {
+	.name {
+		font-size: 16px;
+	}
+	.badge {
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 800px) {
+	.name {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 400px) {
+	.excerpt {
+		font-size: 14px;
+	}
+}

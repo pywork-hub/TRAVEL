@@ -1,0 +1,94 @@
+.section {
+	@apply py-14;
+}
+.wrapper {
+	@apply flex items-start gap-6;
+}
+.loader {
+	@apply w-full flex items-center justify-center;
+	height: 400px;
+
+	> span {
+		@apply w-10 h-10;
+		border-width: 5px;
+		border-color: #e6e6e6;
+		border-left-color: #326bff;
+	}
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-3;
+}
+.dashboard {
+	@apply w-full;
+}
+.create {
+	@apply btn-blue px-10 gap-2.5 font-medium rounded-full;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.top,
+.catalog {
+	@apply flex gap-4;
+}
+.catalog {
+	@apply items-start mt-8;
+}
+.heading {
+	@apply font-semibold;
+	font-size: 24px;
+}
+.catalog {
+	@apply flex flex-col gap-6;
+}
+
+@media (max-width: 1600px) {
+	.top {
+		@apply flex-col;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 22px;
+	}
+	.create {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		@apply flex-col;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 600px) {
+	.section {
+		@apply py-10;
+	}
+	.heading {
+		font-size: 18px;
+	}
+	.create {
+		@apply h-12 px-6;
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 500px) {
+	.head {
+		@apply flex-col items-start gap-2.5 mb-4;
+	}
+	.create {
+		@apply w-full;
+	}
+}

@@ -1,0 +1,21 @@
+#import "../../../fragments/room/Room.graphql"
+
+query Rooms(
+	$propertyId: GraphQLStringOrFloat!
+	$limit: Int!
+	$offset: Int!
+	$year: GraphQLStringOrFloat!
+) {
+	rooms(
+		filter: { property_id: { id: { _eq: $propertyId } } }
+		limit: $limit
+		offset: $offset
+	) {
+		...Room
+		prices(filter: { year: { _gte: $year } }) {
+			price
+			month
+			year
+		}
+	}
+}

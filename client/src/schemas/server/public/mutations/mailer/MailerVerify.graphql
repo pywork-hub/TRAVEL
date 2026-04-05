@@ -1,0 +1,3 @@
+mutation MailerVerify($input: MailerVerifyInput!) {
+	mailerVerify(input: $input)
+}

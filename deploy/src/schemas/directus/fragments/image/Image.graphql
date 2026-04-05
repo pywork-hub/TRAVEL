@@ -1,0 +1,4 @@
+fragment Image on directus_files {
+	filename_disk
+	description
+}

@@ -1,0 +1,9 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query HomePageSeo {
+	home_page {
+		seo {
+			...Seo
+		}
+	}
+}

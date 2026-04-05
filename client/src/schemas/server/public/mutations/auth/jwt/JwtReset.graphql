@@ -1,0 +1,3 @@
+mutation JwtReset($input: JwtResetInput!) {
+	jwtReset(input: $input)
+}

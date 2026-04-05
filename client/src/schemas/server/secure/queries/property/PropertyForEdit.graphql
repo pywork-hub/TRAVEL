@@ -1,0 +1,22 @@
+query PropertyForEdit($propertyId: Float) {
+	propertyForEdit(propertyId: $propertyId) {
+		property {
+			...EditProperty
+		}
+		categories {
+			...SelectItem
+		}
+		directions {
+			...SelectItem
+		}
+		property_features {
+			...SelectItem
+		}
+		room_features {
+			...SelectItem
+		}
+		beds {
+			...SelectItem
+		}
+	}
+}

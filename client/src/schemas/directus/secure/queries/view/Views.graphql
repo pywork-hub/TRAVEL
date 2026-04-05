@@ -1,0 +1,7 @@
+#import "../../../fragments/date/Date.graphql"
+
+query Views($filter: views_filter!) {
+	views(filter: $filter) {
+		...View
+	}
+}

@@ -1,0 +1,61 @@
+#import "../../../fragments/direction/SmallDirection.graphql"
+#import "../../../fragments/slider/Slider.graphql"
+#import "../../../fragments/property/Property.graphql"
+#import "../../../fragments/direction/Direction.graphql"
+#import "../../../fragments/category/Category.graphql"
+#import "../../../fragments/post/Post.graphql"
+
+query HomePage(
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$now: String!
+) {
+	home_page {
+		featured_directions {
+			...SmallDirection
+		}
+		home_directions {
+			...Slider
+			directions {
+				directions_id {
+					...Direction
+				}
+			}
+			directions_func {
+				count
+			}
+		}
+		home_categories {
+			...Slider
+			categories {
+				categories_id {
+					...Category
+					properties(filter: { paid_until: { _gte: $now } }) {
+						...Property
+						prices(
+							filter: { year: { _eq: $year }, month: { _eq: $month } }
+							sort: "price"
+							limit: 1
+						) {
+							price
+						}
+					}
+					allProperties: properties(filter: { paid_until: { _gte: $now } }) {
+						id
+					}
+				}
+			}
+		}
+		home_posts {
+			...Slider
+			posts {
+				posts_id {
+					...Post
+				}
+			}
+			posts_func {
+				count
+			}
+		}
+	}
+}

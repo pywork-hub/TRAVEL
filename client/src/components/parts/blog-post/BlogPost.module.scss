@@ -1,0 +1,185 @@
+.post {
+	@apply animate-fade w-full flex border;
+	border-radius: 20px;
+	border-color: #dedddd;
+
+	&.lg {
+		.link {
+			@apply flex-col;
+		}
+
+		.media {
+			min-height: 400px;
+		}
+
+		.card {
+			@apply justify-between gap-10;
+		}
+
+		.box {
+			max-width: 620px;
+		}
+	}
+
+	&.md {
+		.link {
+			@apply flex-row-reverse;
+		}
+
+		.card {
+			@apply flex-col justify-between gap-6;
+		}
+	}
+
+	&.sm {
+		.link {
+			@apply flex-col;
+		}
+
+		.media {
+			min-height: 300px;
+		}
+
+		.card {
+			@apply flex-col justify-between gap-4;
+		}
+	}
+}
+.link {
+	@apply flex w-full h-full;
+	border-radius: inherit;
+}
+.card {
+	@apply h-full p-8 flex;
+}
+.media {
+	@apply w-full relative;
+	border-radius: inherit;
+
+	> img {
+		@apply image-like-bg -z-1;
+		border-radius: inherit;
+	}
+}
+.badge {
+	@apply absolute top-6 right-6 flex items-center gap-2.5 py-1.5 px-5 font-semibold border border-solid rounded-full text-white;
+	font-size: 14px;
+	border-color: #b8b8b8;
+	background-color: rgba(89, 89, 89, 0.3);
+	backdrop-filter: blur(8px);
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.terms {
+	@apply flex flex-col items-end justify-between gap-10;
+}
+.heading {
+	@apply font-semibold mb-0.5;
+	font-size: 20px;
+}
+.description {
+	@apply leading-xl;
+}
+.rubric {
+	@apply w-fit h-9 px-10 flex items-center justify-center border font-medium border-blue rounded-full;
+	font-size: 15px;
+	color: #454545;
+}
+.action {
+	@apply min-w-10 max-w-10 min-h-10 max-h-10 flex items-center justify-center bg-blue rounded-full;
+
+	> svg {
+		@apply w-6 h-6 stroke-white;
+	}
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 18px;
+	}
+	.description {
+		font-size: 15px;
+	}
+	.card {
+		@apply p-6;
+	}
+}
+
+@media (max-width: 1400px) {
+	.post.md {
+		.media {
+			min-height: 300px;
+		}
+
+		.link {
+			@apply flex-col;
+		}
+	}
+}
+
+@media (max-width: 1200px) {
+	.post {
+		&.lg {
+			.media {
+				min-height: 300px;
+			}
+
+			.card {
+				@apply flex-col-reverse items-start gap-3;
+			}
+		}
+
+		&.md,
+		&.sm {
+			.card {
+				@apply gap-3 flex-row flex-wrap justify-start;
+			}
+
+			.rubric {
+				@apply order-1;
+			}
+			.action {
+				@apply order-2;
+			}
+			.box {
+				@apply order-3;
+			}
+		}
+	}
+	.terms {
+		@apply flex-row gap-3;
+	}
+	.action > svg {
+		@apply w-5 h-5;
+	}
+	.rubric {
+		@apply h-10;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 16px;
+	}
+	.description,
+	.rubric {
+		font-size: 14px;
+	}
+	.post {
+		border-radius: 15px;
+
+		&.lg,
+		&.md,
+		&.sm {
+			.media {
+				min-height: 250px;
+			}
+		}
+	}
+	.badge {
+		@apply top-4 right-4;
+		font-size: 13px;
+	}
+}

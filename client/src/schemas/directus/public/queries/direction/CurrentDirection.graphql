@@ -1,0 +1,77 @@
+#import "../../../fragments/image/Image.graphql"
+#import "../../../fragments/category/Category.graphql"
+#import "../../../fragments/property/CatalogProperty.graphql"
+#import "../../../fragments/feature/Feature.graphql"
+#import "../../../fragments/review/Review.graphql"
+#import "../../../fragments/post/Post.graphql"
+#import "../../../fragments/seo-block/SeoBlock.graphql"
+
+query CurrentDirection(
+	$slug: String!
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$offset: Int!
+	$filter: properties_filter
+) {
+	directions(filter: { slug: { _eq: $slug } }) {
+		id
+		short_heading
+		heading
+		description
+		banner {
+			...Image
+		}
+		properties(
+			filter: $filter
+			limit: 20
+			offset: $offset
+			sort: "created_at"
+		) {
+			...CatalogProperty
+			prices(
+				filter: { year: { _eq: $year }, month: { _eq: $month } }
+				sort: "price"
+				limit: 1
+			) {
+				price
+			}
+		}
+		posts(limit: 10) {
+			posts_id {
+				...Post
+			}
+		}
+		posts_func {
+			count
+		}
+		seo_block {
+			...SeoBlock
+		}
+	}
+	allProperties: properties(filter: $filter) {
+		id
+	}
+	property_features {
+		...Feature
+	}
+	reviews(
+		filter: {
+			property: { direction: { slug: { _eq: $slug } } }
+			status: { _eq: "published" }
+		}
+		limit: 10
+	) {
+		...Review
+	}
+	allReviews: reviews(
+		filter: {
+			property: { direction: { slug: { _eq: $slug } } }
+			status: { _eq: "published" }
+		}
+	) {
+		id
+	}
+	categories(limit: 5) {
+		...Category
+	}
+}

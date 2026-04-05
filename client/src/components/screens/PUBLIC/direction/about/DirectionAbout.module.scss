@@ -1,0 +1,78 @@
+.section {
+	@apply pt-7;
+}
+.box {
+	@apply relative pt-9 pb-14 px-20;
+	border-radius: 50px;
+
+	> img {
+		@apply image-like-bg -z-1;
+		border-radius: inherit;
+	}
+}
+.heading {
+	@apply font-bold mb-2 text-white;
+	font-size: 60px;
+}
+.description {
+	@apply font-medium mb-10 text-white;
+	font-size: 24px;
+}
+
+@media (max-width: 1600px) {
+	.heading {
+		font-size: 50px;
+	}
+	.description {
+		@apply mb-7;
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.heading {
+		font-size: 40px;
+	}
+	.description {
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.box {
+		@apply px-8;
+		border-radius: 0;
+	}
+	.wrapper {
+		padding: 0 !important;
+	}
+	.heading {
+		font-size: 35px;
+	}
+	.description {
+		@apply mb-5;
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 600px) {
+	.box {
+		@apply px-6;
+	}
+	.heading {
+		font-size: 30px;
+	}
+	.description {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 400px) {
+	.heading {
+		font-size: 26px;
+	}
+	.description {
+		@apply leading-lg;
+		font-size: 15px;
+	}
+}

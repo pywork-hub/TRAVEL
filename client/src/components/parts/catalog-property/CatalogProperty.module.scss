@@ -1,0 +1,267 @@
+.property {
+	@apply animate-fade flex border;
+	border-radius: 10px;
+	box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.25);
+	border-color: #dedddd;
+}
+.media,
+.gallery,
+.files,
+.file,
+.file > img {
+	border-radius: inherit;
+}
+.media {
+	@apply relative py-6 px-5 overflow-hidden;
+	min-width: 350px;
+	max-width: 350px;
+}
+.gallery {
+	@apply h-full relative;
+}
+.count {
+	@apply w-fit absolute top-0 right-0 py-1 px-7 flex items-center justify-center border border-white text-white rounded-full;
+	font-size: 14px;
+	background-color: rgba(89, 89, 89, 0.3);
+	backdrop-filter: blur(4px);
+}
+.prev,
+.next {
+	@apply w-10 h-10 absolute top-0 bottom-0 my-auto rounded-full bg-white transition-colors;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+
+	&:disabled {
+		@apply hidden;
+	}
+
+	&:not(:disabled) {
+		@apply animate-fade;
+
+		&:hover {
+			@apply bg-blue text-white;
+		}
+	}
+}
+.prev {
+	@apply left-0;
+}
+.next {
+	@apply right-0;
+}
+.files {
+	@apply w-full h-full absolute top-0 bottom-0 left-0 right-0 -z-1;
+}
+.file {
+	@apply relative min-w-full max-w-full min-h-full max-h-full;
+
+	> img {
+		@apply image-like-bg;
+	}
+}
+.dots {
+	@apply absolute bottom-0 left-0 right-0 flex items-end justify-center gap-2.5;
+}
+.dot {
+	@apply w-6 h-1 rounded-full bg-white transition-all;
+
+	&.active {
+		@apply cursor-default pointer-events-none w-12 bg-blue;
+	}
+}
+.details {
+	@apply w-full flex justify-between gap-10 pt-5 pb-6 pl-10 pr-6 border-r;
+	border-right-color: #dedddd;
+}
+.info {
+	@apply flex flex-col justify-between gap-10;
+}
+.name {
+	@apply font-semibold mb-2.5;
+	font-size: 22px;
+}
+.location {
+	@apply flex items-center gap-2.5;
+	font-size: 15px;
+	color: #454545;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6 stroke-blue;
+	}
+}
+.features {
+	@apply mt-auto flex items-center flex-wrap gap-y-3.5 gap-x-5;
+}
+.feature {
+	@apply flex items-center gap-2 font-medium;
+	font-size: 14px;
+	color: #454545;
+}
+.icon {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 stroke-blue;
+		stroke-width: 1.5px;
+	}
+}
+.box {
+	@apply flex flex-col items-center gap-10;
+}
+.favorite {
+	> svg {
+		@apply min-w-7 max-w-7 min-h-7 max-h-7 stroke-blue transition-colors;
+	}
+
+	&.exist > svg {
+		@apply fill-blue;
+	}
+}
+.loader {
+	@apply block min-w-6 max-w-6 min-h-6 max-h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #326bff;
+}
+.average {
+	@apply mt-auto;
+}
+.rating {
+	@apply border-blue;
+
+	> span {
+		@apply bg-blue;
+	}
+}
+.action {
+	@apply pt-4 pb-6 px-6 flex flex-col justify-between gap-10;
+}
+.price {
+	@apply flex flex-col items-start;
+}
+.amount {
+	@apply whitespace-nowrap font-semibold;
+	font-size: 20px;
+}
+.label {
+	@apply font-medium;
+	font-size: 14px;
+	color: rgba(23, 23, 23, 0.4);
+}
+.button {
+	@apply btn-blue h-12 font-medium px-12 rounded-full;
+	font-size: 15px;
+}
+
+@media (max-width: 1200px) {
+	.details {
+		@apply pl-6;
+	}
+	.name {
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.property {
+		@apply flex-wrap;
+	}
+	.details {
+		@apply border-r-0;
+		width: calc(100% - 350px);
+	}
+	.action {
+		@apply w-full flex-row justify-between border-t p-5;
+		border-top-color: #dedddd;
+	}
+	.media {
+		@apply rounded-none;
+	}
+}
+
+@media (max-width: 1000px) {
+	.files {
+		@apply overflow-visible;
+	}
+}
+
+@media (max-width: 900px) {
+	.name {
+		font-size: 18px;
+	}
+	.media {
+		@apply p-4;
+		min-width: 300px;
+		max-width: 300px;
+	}
+	.details {
+		width: calc(100% - 300px);
+	}
+	.location {
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 800px) {
+	.property {
+		@apply flex-col;
+	}
+	.details {
+		@apply w-full flex-col gap-5 p-5;
+	}
+	.info {
+		@apply gap-6;
+	}
+	.box {
+		@apply flex-row gap-5;
+	}
+	.media {
+		@apply min-w-full max-w-full;
+		height: 400px;
+		border-top-left-radius: inherit;
+		border-top-right-radius: inherit;
+	}
+	.average {
+		@apply gap-3 mt-0;
+	}
+	.average,
+	.average > ul {
+		@apply flex-row;
+	}
+	.rating {
+		@apply w-5 h-2.5;
+	}
+	.action {
+		@apply py-4;
+	}
+}
+
+@media (max-width: 500px) {
+	.media {
+		height: 250px;
+	}
+	.name {
+		font-size: 17px;
+	}
+	.amount {
+		font-size: 18px;
+	}
+	.button {
+		@apply px-8;
+		font-size: 14px;
+	}
+	.action {
+		@apply flex-wrap gap-3;
+	}
+}
+
+@media (max-width: 400px) {
+	.location {
+		@apply flex-col items-start;
+	}
+	.feature {
+		@apply w-full;
+	}
+}

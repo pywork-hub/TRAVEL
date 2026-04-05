@@ -1,0 +1,156 @@
+.wrapper {
+	@apply flex items-center justify-between gap-10 pb-7;
+	padding-top: 60px;
+}
+.toggle {
+	@apply hidden;
+}
+.logo {
+	@apply flex items-center gap-2.5;
+}
+.icon > svg {
+	width: 180px;
+}
+.name {
+	@apply relative flex flex-col pr-4 mr-1.5;
+	max-width: 250px;
+
+	> span {
+		@apply text-ellipsis leading-none;
+
+		&:first-child {
+			@apply font-semibold leading-md;
+			font-size: 18px;
+		}
+
+		&:last-child {
+			@apply font-bold;
+			font-size: 30px;
+		}
+	}
+
+	&::after {
+		@apply bg-blue my-auto absolute top-0 bottom-0 right-0;
+		content: '';
+		width: 1px;
+		height: 50px;
+	}
+}
+.list {
+	@apply flex items-center gap-8 font-medium;
+}
+.right {
+	@apply flex items-center gap-8;
+}
+.phone {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.button {
+	@apply btn-blue h-12 px-6 rounded-full font-medium;
+}
+
+@media (max-width: 1500px) {
+	.toggle {
+		@apply btn-blue w-12 h-12 rounded-full;
+
+		> svg {
+			@apply w-7 h-7;
+		}
+	}
+	.close {
+		@apply fixed top-8 right-8 z-2;
+	}
+	.navigation,
+	.right {
+		@apply hidden w-full p-8 bg-white fixed;
+
+		&.show {
+			@apply block;
+		}
+	}
+	.list {
+		@apply flex-col items-start gap-5;
+	}
+	.navigation {
+		@apply top-0 bottom-0 left-0 right-0 z-1;
+	}
+	.right {
+		@apply w-fit bottom-0 left-0 right-0 z-2;
+	}
+	.phone {
+		@apply block mb-4;
+	}
+	.name > span:last-child {
+		font-size: 24px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		padding-top: 40px;
+	}
+	.button {
+		@apply h-12 px-8;
+	}
+}
+
+@media (max-width: 700px) {
+	.logo {
+		@apply flex-col-reverse gap-5;
+	}
+	.name {
+		@apply text-center pr-0 pt-3;
+
+		&::after {
+			@apply w-full m-0;
+			height: 1px;
+		}
+
+		> span {
+			&:first-child {
+				@apply mb-1.5;
+				font-size: 16px;
+			}
+
+			&:last-child {
+				font-size: 18px;
+			}
+		}
+	}
+}
+
+@media (max-width: 600px) {
+	.wrapper {
+		@apply pt-7 gap-5;
+	}
+	.logo {
+		@apply gap-3;
+	}
+	.name {
+		@apply pt-1.5;
+
+		> span {
+			&:first-child {
+				@apply mb-0.5;
+				font-size: 15px;
+			}
+
+			&:last-child {
+				font-size: 16px;
+			}
+		}
+	}
+	.icon > svg {
+		width: 150px;
+	}
+	.button {
+		@apply px-6;
+	}
+}
+
+@media (max-width: 400px) {
+	.wrapper {
+		@apply py-6;
+	}
+}

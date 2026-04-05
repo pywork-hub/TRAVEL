@@ -1,0 +1,4 @@
+fragment SelectItem on SelectItem {
+	label
+	value
+}

@@ -1,0 +1,70 @@
+.box {
+	@apply border;
+	border-radius: 20px;
+	border-color: #dedddd;
+
+	&.opened .toggle > svg {
+		@apply rotate-180;
+	}
+}
+.toggle {
+	@apply w-full flex items-center justify-between gap-10 p-10;
+
+	> svg {
+		@apply w-8 h-8 stroke-blue transition-transform;
+		stroke-width: 1.5px;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.prices {
+	@apply px-10 pb-7;
+}
+.slider {
+	@apply w-full pb-3 overflow-auto;
+}
+.content {
+	@apply min-w-fit animate-fade;
+}
+.table {
+	@apply w-full text-left border-collapse border;
+}
+.th,
+.td {
+	@apply whitespace-nowrap min-w-fit py-4 px-6 border;
+	font-size: 14px;
+	border-color: #dedddd;
+}
+
+@media (max-width: 1500px) {
+	.toggle {
+		@apply p-8;
+	}
+	.heading {
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.heading {
+		font-size: 17px;
+	}
+	.prices {
+		@apply pb-5;
+	}
+}
+
+@media (max-width: 600px) {
+	.toggle {
+		@apply p-6;
+
+		> svg {
+			@apply w-7 h-7;
+		}
+	}
+	.prices {
+		@apply px-6;
+	}
+}

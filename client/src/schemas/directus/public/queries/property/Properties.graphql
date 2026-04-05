@@ -1,0 +1,29 @@
+#import "../../../fragments/property/CatalogProperty.graphql"
+
+query Properties(
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$offset: Int!
+	$filter: properties_filter!
+) {
+	properties(filter: $filter, limit: 20, offset: $offset, sort: "created_at") {
+		...CatalogProperty
+		prices(
+			filter: { year: { _eq: $year }, month: { _eq: $month } }
+			sort: "price"
+			limit: 1
+		) {
+			price
+		}
+	}
+	allProperties: properties(filter: $filter) {
+		id
+	}
+	prices(
+		filter: { year: { _eq: $year }, month: { _eq: $month } }
+		sort: "price"
+		limit: 1
+	) {
+		id
+	}
+}

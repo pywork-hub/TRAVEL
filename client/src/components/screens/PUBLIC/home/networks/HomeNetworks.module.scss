@@ -1,0 +1,42 @@
+.networks {
+	@apply flex gap-8;
+}
+.network {
+	max-width: calc(50% - 16px);
+	min-height: 280px;
+
+	&:first-child {
+		background-color: #4777a6;
+	}
+
+	&:last-child {
+		background-color: #53a1ee;
+	}
+}
+
+@media (max-width: 1500px) {
+	.networks {
+		@apply gap-4;
+	}
+	.network {
+		max-width: calc(50% - 8px);
+	}
+}
+
+@media (max-width: 1000px) {
+	.networks {
+		@apply flex-col gap-8;
+	}
+	.network {
+		@apply max-w-full;
+	}
+}
+
+@media (max-width: 600px) {
+	.networks {
+		@apply gap-4;
+	}
+	.network {
+		min-height: auto;
+	}
+}

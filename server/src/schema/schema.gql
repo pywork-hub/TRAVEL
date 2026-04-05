@@ -1,0 +1,354 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AnswerReviewInput {
+  comment: String!
+  review_id: Int!
+}
+
+input ApplyPromocodeInput {
+  code: String!
+}
+
+input ChangeRequestStatusInput {
+  request_id: Int!
+  status: String!
+}
+
+input CreatePaymentInput {
+  code: String
+  propertyId: Int!
+}
+
+input CreateViewInput {
+  property_id: Int
+  subdomain: String
+}
+
+type CurrentUser {
+  avatar: Image!
+  email: String!
+  favorites: [Int!]!
+  first_name: String!
+  last_name: String!
+  phone: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type EditAccordion {
+  description: String!
+  heading: String!
+}
+
+input EditAccordionInput {
+  description: String!
+  heading: String!
+}
+
+type EditBed {
+  bed: String!
+  count: String!
+}
+
+input EditBedInput {
+  bed: String!
+  count: String!
+}
+
+type EditLocation {
+  city: String!
+  country: String!
+  full_address: String!
+  id: Int!
+  lat: String!
+  lng: String!
+}
+
+input EditLocationInput {
+  city: String!
+  country: String!
+  full_address: String!
+  id: Int
+  lat: String!
+  lng: String!
+}
+
+input EditProfileInput {
+  first_name: String!
+  last_name: String!
+  max: String
+  new_avatar: Upload
+  old_avatar: String
+  telegram: String
+  website: String
+  whatsapp: String
+}
+
+type EditProperty {
+  accept_animals: String!
+  accept_children: String!
+  accept_smoking: String!
+  accordions: [EditAccordion!]!
+  arrival: DateTime!
+  cancellation_policy: String
+  category: String!
+  departure: DateTime!
+  description: String!
+  direction: String!
+  features: [String!]!
+  id: Int!
+  location: EditLocation!
+  name: String!
+  old_banner: File!
+  old_files: [File!]!
+  old_poster: File!
+  prepayment: String
+  rooms: [EditRoom!]!
+  seo: EditSeo!
+}
+
+input EditPropertyInput {
+  accept_animals: String!
+  accept_children: String!
+  accept_smoking: String!
+  accordions: [EditAccordionInput!]!
+  arrival: DateTime!
+  cancellation_policy: String!
+  category: String!
+  departure: DateTime!
+  description: String!
+  direction: String!
+  features: [String!]!
+  id: Int
+  location: EditLocationInput!
+  name: String!
+  new_banner: Upload
+  new_files: [Upload!]
+  new_poster: Upload
+  old_banner: FileInput
+  old_files: [FileInput!]
+  old_poster: FileInput
+  prepayment: String!
+  rooms: [EditRoomInput!]!
+  seo: EditSeoInput!
+}
+
+type EditRoom {
+  area: String!
+  beds: [EditBed!]!
+  extra_beds_count: String!
+  features: [String!]!
+  guests_count: String!
+  id: Int!
+  name: String!
+  old_files: [File!]!
+  rooms_count: String!
+}
+
+input EditRoomInput {
+  area: String!
+  beds: [EditBedInput!]!
+  extra_beds_count: String!
+  features: [String!]!
+  guests_count: String!
+  id: Int
+  name: String!
+  new_files: [Upload!]
+  old_files: [FileInput!]
+  rooms_count: String!
+}
+
+type EditSeo {
+  description: String!
+  id: Int!
+  title: String!
+}
+
+input EditSeoInput {
+  description: String!
+  id: Int
+  title: String!
+}
+
+type EditUser {
+  avatar: Image!
+  first_name: String!
+  last_name: String!
+  max: String
+  telegram: String
+  website: String
+  whatsapp: String
+}
+
+type File {
+  filename_disk: String!
+  id: String!
+}
+
+input FileInput {
+  filename_disk: String!
+  id: String!
+}
+
+type Image {
+  description: String
+  filename_disk: String!
+}
+
+input JwtLoginInput {
+  email: String
+  is_remember: Boolean
+  password: String!
+  phone: String
+}
+
+input JwtRegisterInput {
+  confirm_password: String!
+  email: String!
+  email_code: String!
+  first_name: String!
+  is_remember: Boolean
+  last_name: String!
+  password: String!
+  phone: String!
+  phone_code: String!
+}
+
+input JwtResetInput {
+  confirm_new_password: String!
+  email: String
+  new_password: String!
+  phone: String
+}
+
+input LeaveComplaintInput {
+  comment: String!
+}
+
+input LeaveRequestInput {
+  comment: String
+  entry_date: String!
+  exit_date: String!
+  guests_count: String!
+  room_id: Int!
+}
+
+input LeaveReviewInput {
+  comment: String!
+  property_id: Int!
+  rating: Int!
+}
+
+input LeaveWebsiteRequestInput {
+  comment: String
+  entry_date: String!
+  exit_date: String!
+  guests_count: String!
+  name: String!
+  phone: String!
+  room_id: Int
+  website_subdomain: String!
+}
+
+input MailerConfirmInput {
+  code: String!
+  email: String!
+}
+
+input MailerVerifyInput {
+  email: String!
+  is_exist: Boolean
+  is_unique: Boolean
+}
+
+type Mutation {
+  answerReview(input: AnswerReviewInput!): String!
+  applyPromocode(input: ApplyPromocodeInput!): Promocode!
+  changeRequestStatus(input: ChangeRequestStatusInput!): Int!
+  createPayment(input: CreatePaymentInput!): String!
+  createSubdomain: String!
+  createView(data: CreateViewInput!): Boolean!
+  deleteProperty(propertyId: Int!): Boolean!
+  deleteSubdomain(id: String!): String!
+  editProfile(input: EditProfileInput!): EditUser!
+  editProperty(input: EditPropertyInput!): EditProperty!
+  jwtLogin(input: JwtLoginInput!): CurrentUser!
+  jwtRegister(input: JwtRegisterInput!): CurrentUser!
+  jwtReset(input: JwtResetInput!): Boolean!
+  leaveComplaint(input: LeaveComplaintInput!): Boolean!
+  leaveRequest(input: LeaveRequestInput!): Boolean!
+  leaveReview(input: LeaveReviewInput!): Boolean!
+  leaveWebsiteRequest(input: LeaveWebsiteRequestInput!): Boolean!
+  logout: Boolean!
+  mailerConfirm(input: MailerConfirmInput!): Boolean!
+  mailerVerify(input: MailerVerifyInput!): Boolean!
+  submitOrder(propertyId: Int!): Int!
+  toggleFavoriteProperty(propertyId: Int!): Int!
+  twilioConfirm(input: TwilioConfirmInput!): TwilioStatus!
+  twilioVerify(input: TwilioVerifyInput!): TwilioStatus!
+  updatePrices(input: [UpdatePriceInput!]!): [Price!]!
+}
+
+type Price {
+  month: Int!
+  price: Int!
+  room: Int!
+  year: Int!
+}
+
+type Promocode {
+  isFixed: Boolean!
+  value: Int!
+}
+
+type PropertyForEdit {
+  beds: [SelectItem!]!
+  categories: [SelectItem!]!
+  directions: [SelectItem!]!
+  property: EditProperty
+  property_features: [SelectItem!]!
+  room_features: [SelectItem!]!
+}
+
+type Query {
+  currentUser: CurrentUser!
+  editUser: EditUser!
+  getDomains: String!
+  propertyForEdit(propertyId: Float): PropertyForEdit!
+}
+
+type SelectItem {
+  label: String!
+  value: String!
+}
+
+input TwilioConfirmInput {
+  code: String!
+  phone: String!
+}
+
+enum TwilioStatus {
+  APPROVED
+  PENDING
+}
+
+input TwilioVerifyInput {
+  is_exist: Boolean
+  is_unique: Boolean
+  phone: String!
+}
+
+input UpdatePriceInput {
+  month: Int!
+  price: Int!
+  room: Int!
+  year: Int!
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload

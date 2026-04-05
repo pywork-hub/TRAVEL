@@ -1,0 +1,95 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.box {
+	@apply w-full max-h-full p-10 bg-white overflow-auto;
+	max-width: 700px;
+	border-radius: 10px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-5;
+}
+.close {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.form,
+.row {
+	@apply flex gap-4;
+}
+.form {
+	@apply flex-col;
+}
+.upload {
+	@apply w-fit mx-auto;
+}
+.media {
+	@apply border rounded-full;
+	min-width: 180px;
+	max-width: 180px;
+	min-height: 180px;
+	max-height: 180px;
+	border-color: #d9d9d9;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.input {
+	@apply py-4 px-7 border;
+	font-size: 15px;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.submit {
+	@apply btn-blue w-fit mt-5 mx-auto font-medium rounded-full;
+	min-width: 260px;
+	height: 50px;
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+
+@media (max-width: 800px) {
+	.input,
+	.submit {
+		font-size: 14px;
+	}
+	.input {
+		@apply py-3;
+	}
+	.submit {
+		@apply mt-0;
+	}
+	.box {
+		@apply py-8 px-7;
+	}
+	.heading {
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 500px) {
+	.row {
+		@apply flex-col;
+	}
+	.submit {
+		@apply w-full h-11;
+	}
+}

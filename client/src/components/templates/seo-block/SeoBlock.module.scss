@@ -1,0 +1,177 @@
+.box {
+	@apply border py-10 px-12;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.heading {
+	@apply font-semibold mb-3;
+	font-size: 32px;
+}
+.description {
+	@apply leading-xl;
+
+	> * {
+		@apply py-1;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply font-semibold;
+	}
+
+	h1 {
+		font-size: 32px;
+	}
+
+	h2 {
+		font-size: 28px;
+	}
+
+	h3 {
+		font-size: 25px;
+	}
+
+	h4 {
+		font-size: 20px;
+	}
+
+	h5 {
+		font-size: 18px;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		+ p {
+			@apply py-0;
+		}
+	}
+
+	p {
+		+ h1,
+		+ h2,
+		+ h3,
+		+ h4,
+		+ h5,
+		+ h6 {
+			@apply mt-1;
+		}
+	}
+
+	a {
+		@apply underline underline-offset-4;
+	}
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 30px;
+	}
+	.description {
+		h1 {
+			font-size: 30px;
+		}
+
+		h2 {
+			font-size: 25px;
+		}
+
+		h3 {
+			font-size: 23px;
+		}
+
+		h4 {
+			font-size: 18px;
+		}
+
+		h5 {
+			font-size: 16px;
+		}
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 25px;
+	}
+	.description {
+		font-size: 15px;
+
+		> * {
+			@apply py-0;
+		}
+
+		h1 {
+			font-size: 25px;
+		}
+
+		h2 {
+			font-size: 20px;
+		}
+
+		h3 {
+			font-size: 18px;
+		}
+
+		h4 {
+			font-size: 16px;
+		}
+
+		h5 {
+			font-size: 14px;
+		}
+	}
+}
+
+@media (max-width: 1000px) {
+	.box {
+		@apply py-6 px-8;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 22px;
+	}
+	.description {
+		h1 {
+			font-size: 22px;
+		}
+
+		h2 {
+			font-size: 18px;
+		}
+
+		h3 {
+			font-size: 16px;
+		}
+
+		h4 {
+			font-size: 15px;
+		}
+	}
+}
+
+@media (max-width: 400px) {
+	.box {
+		@apply py-5 px-6;
+	}
+	.heading {
+		@apply mb-3 leading-md;
+		font-size: 20px;
+	}
+	.description {
+		font-size: 14px;
+
+		h1 {
+			font-size: 20px;
+		}
+	}
+}

@@ -1,0 +1,4 @@
+mutation AuthVerify($mailer: MailerVerifyInput!, $twilio: TwilioVerifyInput!) {
+	mailerVerify(input: $mailer)
+	twilioVerify(input: $twilio)
+}

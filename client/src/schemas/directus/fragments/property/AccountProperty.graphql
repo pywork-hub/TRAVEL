@@ -1,0 +1,21 @@
+fragment AccountProperty on properties {
+	id
+	name
+	category {
+		name_singular
+		service_price
+	}
+	files(limit: 1) {
+		directus_files_id {
+			...Image
+		}
+	}
+	location {
+		full_address
+	}
+	paid_until_func {
+		year
+		month
+		day
+	}
+}

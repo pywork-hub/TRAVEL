@@ -1,0 +1,3 @@
+mutation AnswerReview($input: AnswerReviewInput!) {
+	answerReview(input: $input)
+}

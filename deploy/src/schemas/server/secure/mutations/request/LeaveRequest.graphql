@@ -1,0 +1,3 @@
+mutation LeaveRequest($input: LeaveWebsiteRequestInput!) {
+	leaveWebsiteRequest(input: $input)
+}

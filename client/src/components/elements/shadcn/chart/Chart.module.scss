@@ -1,0 +1,79 @@
+.chart {
+	@apply flex justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none;
+}
+.formatter {
+	@apply font-medium;
+}
+.wrapper {
+	@apply min-w-[8rem] flex flex-col items-start gap-2.5 rounded-lg border bg-white px-3.5 py-2.5 shadow-xl;
+	font-size: 13px;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.box {
+	@apply grid gap-2.5;
+}
+.date {
+	@apply flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground;
+
+	&.center {
+		@apply items-center;
+	}
+}
+.indicator {
+	@apply shrink-0 rounded-[2px] border-[--color-border] bg-[--color-bg];
+
+	&.dot {
+		@apply min-w-4 max-w-4 min-h-4 max-h-4;
+	}
+
+	&.line {
+		@apply w-1;
+	}
+
+	&.dashed {
+		@apply w-0 border-[1.5px] border-dashed bg-transparent;
+	}
+
+	&.nest {
+		@apply my-0.5;
+	}
+}
+.head {
+	@apply flex flex-1 gap-3.5 justify-between;
+	line-height: 1;
+
+	&.end {
+		@apply items-end;
+	}
+
+	&.center {
+		@apply items-center;
+	}
+}
+.info {
+	@apply grid gap-1.5;
+}
+.label {
+	@apply text-muted-foreground;
+}
+.value {
+	@apply font-medium tabular-nums text-foreground;
+}
+.legend {
+	@apply flex items-center justify-center gap-4;
+
+	&.top {
+		@apply pb-3;
+	}
+
+	&.bottom {
+		@apply pb-3;
+	}
+}
+.content {
+	@apply flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground;
+}
+.color {
+	@apply h-2 w-2 shrink-0 rounded-[2px];
+}

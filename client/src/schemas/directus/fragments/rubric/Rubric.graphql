@@ -1,0 +1,4 @@
+fragment Rubric on rubrics {
+	name
+	slug
+}

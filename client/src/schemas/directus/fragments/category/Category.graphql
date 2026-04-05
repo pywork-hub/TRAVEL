@@ -1,0 +1,12 @@
+#import "./CategoryLink.graphql"
+#import "../image/Image.graphql"
+
+fragment Category on categories {
+	...CategoryLink
+	poster {
+		...Image
+	}
+	properties_func {
+		count
+	}
+}

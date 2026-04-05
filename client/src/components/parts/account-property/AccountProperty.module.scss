@@ -1,0 +1,115 @@
+.property {
+	@apply animate-fade w-full flex border;
+	border-radius: 10px;
+	border-color: #dedddd;
+}
+.details {
+	@apply w-full flex flex-col py-3.5 px-5 overflow-hidden;
+}
+.media {
+	@apply relative;
+	min-width: 200px;
+	max-width: 200px;
+	min-height: 200px;
+	max-height: 200px;
+	border-radius: inherit;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.paid,
+.expired {
+	@apply font-medium mb-1.5;
+	font-size: 15px;
+}
+.paid {
+	color: #179c17;
+}
+.expired {
+	color: #de3030;
+}
+.name {
+	@apply text-ellipsis font-semibold mb-3;
+	font-size: 19px;
+}
+.location {
+	@apply flex items-center gap-2.5 mb-2.5;
+	font-size: 15px;
+	color: #454545;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6 stroke-blue;
+	}
+
+	> p {
+		@apply text-ellipsis;
+	}
+}
+.button {
+	@apply btn-blue w-full h-11 mt-auto font-medium rounded-full;
+}
+
+@media (max-width: 1500px) {
+	.media {
+		min-width: 250px;
+		max-width: 250px;
+		min-height: 250px;
+		max-height: 250px;
+	}
+}
+
+@media (max-width: 800px) {
+	.media {
+		min-width: 200px;
+		max-width: 200px;
+		min-height: 200px;
+		max-height: 200px;
+	}
+	.name {
+		font-size: 18px;
+	}
+	.location {
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 600px) {
+	.property {
+		@apply flex-col;
+	}
+	.media {
+		@apply min-w-full max-w-full;
+		min-height: auto;
+		max-height: none;
+		height: 300px;
+	}
+	.name,
+	.location > p {
+		@apply whitespace-normal;
+	}
+	.name {
+		@apply mb-1.5;
+		font-size: 18px;
+	}
+	.location {
+		@apply mb-4 leading-lg font-medium text-blue;
+
+		> svg {
+		@apply hidden;
+	}
+	}
+	.button {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 400px) {
+	.media {
+		height: 250px;
+	}
+	.name {
+		font-size: 16px;
+	}
+}

@@ -1,0 +1,15 @@
+.media {
+	@apply relative;
+
+	&:hover .overlay {
+		@apply opacity-100;
+	}
+}
+.overlay {
+	@apply w-full h-full absolute top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center cursor-pointer bg-black/40 text-white opacity-0 transition-opacity;
+	border-radius: inherit;
+
+	> svg {
+		@apply w-9 h-9;
+	}
+}

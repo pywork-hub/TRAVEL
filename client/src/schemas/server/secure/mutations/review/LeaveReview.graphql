@@ -1,0 +1,3 @@
+mutation LeaveReview($input: LeaveReviewInput!) {
+	leaveReview(input: $input)
+}

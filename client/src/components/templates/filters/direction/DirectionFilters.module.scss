@@ -1,0 +1,138 @@
+.toggle {
+	@apply hidden;
+}
+.sidebar {
+	@apply p-7 border;
+	min-width: 350px;
+	max-width: 350px;
+	border-radius: 10px;
+	border-color: #dedddd;
+}
+.groups {
+	@apply flex flex-col gap-6;
+}
+.group {
+	@apply flex-col items-start overflow-hidden;
+}
+.field {
+	@apply flex gap-6;
+}
+.input {
+	@apply w-full h-11 px-8 text-center border rounded-full;
+	border-color: #dedddd;
+}
+.slider {
+	@apply mt-8 mb-7;
+}
+.features {
+	@apply w-full;
+}
+.name {
+	@apply font-semibold mb-3;
+	font-size: 18px;
+}
+.button {
+	@apply overflow-hidden flex items-center gap-2.5 py-2;
+}
+.radio {
+	@apply min-w-6 max-w-6 min-h-6 max-h-6 border;
+	border-color: #dedddd;
+
+	> svg {
+		@apply w-4 h-4;
+	}
+}
+.more {
+	@apply flex items-center justify-center gap-2.5 font-semibold mt-3 text-blue;
+
+	> svg {
+		@apply stroke-blue;
+		min-width: 22px;
+		max-width: 22px;
+		min-height: 22px;
+		max-height: 22px;
+	}
+}
+.reset {
+	@apply btn-blue w-full h-12 rounded-full font-medium mt-7;
+}
+
+@media (max-width: 1500px) {
+	.toggle {
+		@apply btn-blue h-12 px-8 gap-2.5 font-medium rounded-full;
+		font-size: 15px;
+
+		> svg {
+			@apply w-6 h-6;
+		}
+	}
+	.sidebar {
+		@apply hidden min-w-full max-w-full fixed top-0 bottom-0 left-0 right-0 z-1 bg-white overflow-auto;
+
+		&.show {
+			@apply block;
+		}
+	}
+	.close {
+		@apply w-12 h-12 fixed top-4 right-4 z-2 p-0;
+	}
+	.groups {
+		@apply flex-row gap-6 flex-wrap;
+	}
+	.group {
+		width: calc(100% / 3 - 16px);
+	}
+	.field {
+		@apply gap-2;
+	}
+	.slider {
+		@apply mt-6 mb-5;
+	}
+	.name {
+		font-size: 17px;
+	}
+	.radio {
+		@apply min-w-5 max-w-5 min-h-5 max-h-5;
+
+		> svg {
+			@apply w-3.5 h-3.5;
+		}
+	}
+	.reset {
+		@apply mt-5;
+	}
+}
+
+@media (max-width: 800px) {
+	.group {
+		width: calc(50% - 12px);
+	}
+	.toggle {
+		> svg {
+			width: 22px;
+			height: 22px;
+		}
+	}
+}
+
+@media (max-width: 600px) {
+	.name {
+		font-size: 16px;
+	}
+	.groups,
+	.reset {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 500px) {
+	.groups {
+		@apply flex-col;
+	}
+	.group {
+		@apply w-full;
+	}
+	.name {
+		@apply mb-2;
+	}
+}

@@ -1,0 +1,32 @@
+#import "../../../fragments/review/Review.graphql"
+
+query AccountReviews(
+	$filter: properties_filter!
+	$userEmail: String!
+	$offset: Int!
+) {
+	dashboard: properties(filter: $filter, limit: 1, sort: "created_at") {
+		id
+		reviews(
+			filter: { status: { _eq: "published" } }
+			limit: 10
+			sort: "created_at"
+			offset: $offset
+		) {
+			...Review
+		}
+		allReviews: reviews(filter: { status: { _eq: "published" } }) {
+			id
+		}
+	}
+	properties(
+		filter: { owner: { email: { _eq: $userEmail } } }
+		sort: "created_at"
+	) {
+		id
+		name
+		category {
+			name_singular
+		}
+	}
+}

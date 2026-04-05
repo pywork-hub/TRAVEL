@@ -1,0 +1,57 @@
+.category {
+	@apply w-full flex;
+}
+.link {
+	@apply relative w-full flex items-end;
+	border-radius: 20px;
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000);
+
+	> img {
+		@apply image-like-bg -z-1;
+		border-radius: inherit;
+	}
+}
+.box {
+	@apply w-full p-6 font-medium text-white;
+}
+.name {
+	@apply text-center mb-4;
+	font-size: 20px;
+}
+.count {
+	@apply w-full h-12 flex items-center justify-center gap-2.5 border rounded-full;
+	border-color: #5e5e5e;
+	background-color: rgba(89, 89, 89, 0.3);
+
+	> svg {
+		@apply min-w-7 max-w-7;
+		stroke-width: 1.5px;
+	}
+}
+
+@media (max-width: 1500px) {
+	.name {
+		@apply mb-3;
+		font-size: 18px;
+	}
+	.count {
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 800px) {
+	.name {
+		@apply mb-2;
+		font-size: 17px;
+	}
+	.box {
+		@apply p-4;
+	}
+	.count {
+		@apply h-11;
+
+		> svg {
+			@apply hidden;
+		}
+	}
+}

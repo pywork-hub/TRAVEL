@@ -1,0 +1,35 @@
+.items {
+	@apply w-fit h-11 border flex items-center px-6 rounded-full;
+	border-color: #dedddd;
+}
+.link {
+	@apply flex items-center gap-2 px-1 font-medium;
+	color: #4a4a4a;
+
+	> svg {
+		@apply w-3 h-3;
+		stroke-width: 1.5px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.link {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 800px) {
+	.link {
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 600px) {
+	.items {
+		@apply max-w-full p-0 border-0 border-b rounded-none overflow-auto;
+		border-color: #dedddd;
+	}
+	.link {
+		@apply whitespace-nowrap;
+	}
+}

@@ -1,0 +1,89 @@
+.wrapper {
+	@apply flex items-start justify-between gap-6;
+}
+.catalog {
+	width: calc(100% - 474px);
+}
+.room {
+	@apply w-full;
+}
+.room + .room {
+	@apply mt-6;
+}
+.more {
+	@apply btn-blue w-fit px-10 mt-6 mx-auto font-medium rounded-full gap-2.5;
+	min-width: 250px;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.features {
+	@apply relative w-full max-h-full p-10 bg-white overflow-auto;
+	max-width: 1000px;
+	border-radius: 10px;
+}
+.close {
+	@apply absolute right-10 top-10 flex;
+
+	> svg {
+		@apply w-8 h-8 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.sidebar {
+	@apply sticky top-0 right-0 flex flex-col gap-6;
+	min-width: 450px;
+	max-width: 450px;
+}
+.map {
+	@apply border-none;
+	border-radius: 20px;
+	outline: none;
+}
+
+@media (max-width: 1500px) {
+	.wrapper {
+		@apply flex-col;
+	}
+	.catalog {
+		@apply w-full;
+	}
+	.sidebar {
+		@apply min-w-full max-w-full flex-row flex-wrap;
+	}
+	.map {
+		width: calc(50% - 12px);
+		height: 400px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.map {
+		@apply w-full;
+	}
+}
+
+@media (max-width: 500px) {
+	.map {
+		height: 300px;
+	}
+}

@@ -1,0 +1,75 @@
+#import "../../../fragments/review/Review.graphql"
+#import "../../../fragments/request/Request.graphql"
+#import "../../../fragments/image/Image.graphql"
+#import "../../../fragments/date/Date.graphql"
+
+query AccountDashboard(
+	$filter: properties_filter!
+	$userEmail: String!
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$day: GraphQLStringOrFloat!
+) {
+	dashboard: properties(filter: $filter, limit: 1, sort: "created_at") {
+		created_at_func {
+			year
+			month
+			day
+		}
+		id
+		name
+		poster {
+			...Image
+		}
+		category {
+			name_singular
+		}
+		location {
+			full_address
+		}
+		requests(
+			filter: { status: { _eq: "published" } }
+			sort: "created_at"
+			limit: 10
+		) {
+			...Request
+		}
+		allRequests: requests(filter: { status: { _eq: "published" } }) {
+			id
+		}
+		reviews(
+			filter: { status: { _eq: "published" } }
+			limit: 5
+			sort: "created_at"
+		) {
+			...Review
+		}
+		allReviews: reviews(filter: { status: { _eq: "published" } }) {
+			id
+		}
+		views(
+			filter: {
+				viewed_at_func: {
+					month: { _eq: $month }
+					day: { _eq: $day }
+					year: { _eq: $year }
+				}
+			}
+		) {
+			...View
+		}
+		views_func {
+			count
+		}
+	}
+	properties(
+		filter: { owner: { email: { _eq: $userEmail } } }
+		sort: "created_at"
+	) {
+		id
+		name
+		category {
+			name_singular
+		}
+	}
+}

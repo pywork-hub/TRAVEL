@@ -1,0 +1,5 @@
+fragment Slider on sliders {
+	heading
+	slogan
+	description
+}

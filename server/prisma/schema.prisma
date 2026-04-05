@@ -1,0 +1,1000 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model accordions {
+  id          Int         @id @default(autoincrement())
+  heading     String?     @db.VarChar(255)
+  description String
+  property    Int?
+  properties  properties? @relation(fields: [property], references: [id], onUpdate: NoAction, map: "accordions_property_foreign")
+}
+
+model beds {
+  id         Int          @id @default(autoincrement())
+  name       String       @db.VarChar(255)
+  rooms_beds rooms_beds[]
+}
+
+model categories {
+  id                 Int                  @id @default(autoincrement())
+  created_at         DateTime?            @db.Timestamptz(6)
+  updated_at         DateTime?            @db.Timestamptz(6)
+  slug               String               @unique(map: "categories_slug_unique") @db.VarChar(255)
+  home_page_id       Int?
+  name_plural        String               @unique(map: "categories_name_plural_unique") @db.VarChar(255)
+  name_singular      String               @unique(map: "categories_name_singular_unique") @db.VarChar(255)
+  poster             String               @db.Uuid
+  service_price      Int
+  home_page          home_page?           @relation(fields: [home_page_id], references: [id], onUpdate: NoAction, map: "categories_home_page_id_foreign")
+  directus_files     directus_files       @relation(fields: [poster], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "categories_poster_foreign")
+  properties         properties[]
+  sliders_categories sliders_categories[]
+}
+
+model directions {
+  id                                                     Int                  @id @default(autoincrement())
+  updated_at                                             DateTime?            @db.Timestamptz(6)
+  slug                                                   String               @unique(map: "directions_slug_unique") @db.VarChar(255)
+  home_page_id                                           Int?
+  home_page_featured_id                                  Int?
+  created_at                                             DateTime?            @db.Timestamptz(6)
+  excerpt                                                String
+  poster                                                 String               @db.Uuid
+  small_poster                                           String               @db.Uuid
+  banner                                                 String               @db.Uuid
+  short_heading                                          String               @unique(map: "directions_short_heading_unique") @db.VarChar(255)
+  heading                                                String               @unique(map: "directions_heading_unique") @db.VarChar(255)
+  description                                            String
+  seo                                                    Int
+  seo_block                                              Int?
+  directus_files_directions_bannerTodirectus_files       directus_files       @relation("directions_bannerTodirectus_files", fields: [banner], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directions_banner_foreign")
+  home_page_directions_home_page_featured_idTohome_page  home_page?           @relation("directions_home_page_featured_idTohome_page", fields: [home_page_featured_id], references: [id], onUpdate: NoAction, map: "directions_home_page_featured_id_foreign")
+  home_page_directions_home_page_idTohome_page           home_page?           @relation("directions_home_page_idTohome_page", fields: [home_page_id], references: [id], onUpdate: NoAction, map: "directions_home_page_id_foreign")
+  directus_files_directions_posterTodirectus_files       directus_files       @relation("directions_posterTodirectus_files", fields: [poster], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directions_poster_foreign")
+  seo_blocks                                             seo_blocks?          @relation(fields: [seo_block], references: [id], onUpdate: NoAction, map: "directions_seo_block_foreign")
+  seo_directions_seoToseo                                seo                  @relation("directions_seoToseo", fields: [seo], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directions_seo_foreign")
+  directus_files_directions_small_posterTodirectus_files directus_files       @relation("directions_small_posterTodirectus_files", fields: [small_poster], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directions_small_poster_foreign")
+  posts_directions                                       posts_directions[]
+  properties                                             properties[]
+  sliders_directions                                     sliders_directions[]
+}
+
+model directus_access {
+  id                String            @id @db.Uuid
+  role              String?           @db.Uuid
+  user              String?           @db.Uuid
+  policy            String            @db.Uuid
+  sort              Int?
+  directus_policies directus_policies @relation(fields: [policy], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_access_policy_foreign")
+  directus_roles    directus_roles?   @relation(fields: [role], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_access_role_foreign")
+  directus_users    directus_users?   @relation(fields: [user], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_access_user_foreign")
+}
+
+model directus_activity {
+  id                 Int                  @id @default(autoincrement())
+  action             String               @db.VarChar(45)
+  user               String?              @db.Uuid
+  timestamp          DateTime             @default(now()) @db.Timestamptz(6)
+  ip                 String?              @db.VarChar(50)
+  user_agent         String?
+  collection         String               @db.VarChar(64)
+  item               String               @db.VarChar(255)
+  origin             String?              @db.VarChar(255)
+  directus_revisions directus_revisions[]
+
+  @@index([timestamp], map: "directus_activity_timestamp_index")
+}
+
+model directus_collections {
+  collection                 String                 @id @db.VarChar(64)
+  icon                       String?                @db.VarChar(64)
+  note                       String?
+  display_template           String?                @db.VarChar(255)
+  hidden                     Boolean                @default(false)
+  singleton                  Boolean                @default(false)
+  translations               Json?                  @db.Json
+  archive_field              String?                @db.VarChar(64)
+  archive_app_filter         Boolean                @default(true)
+  archive_value              String?                @db.VarChar(255)
+  unarchive_value            String?                @db.VarChar(255)
+  sort_field                 String?                @db.VarChar(64)
+  accountability             String?                @default("all") @db.VarChar(255)
+  color                      String?                @db.VarChar(255)
+  item_duplication_fields    Json?                  @db.Json
+  sort                       Int?
+  group                      String?                @db.VarChar(64)
+  collapse                   String                 @default("open") @db.VarChar(255)
+  preview_url                String?                @db.VarChar(255)
+  versioning                 Boolean                @default(false)
+  directus_collections       directus_collections?  @relation("directus_collectionsTodirectus_collections", fields: [group], references: [collection], onDelete: NoAction, onUpdate: NoAction, map: "directus_collections_group_foreign")
+  other_directus_collections directus_collections[] @relation("directus_collectionsTodirectus_collections")
+  directus_shares            directus_shares[]
+  directus_versions          directus_versions[]
+}
+
+model directus_comments {
+  id                                                            String          @id @db.Uuid
+  collection                                                    String          @db.VarChar(64)
+  item                                                          String          @db.VarChar(255)
+  comment                                                       String
+  date_created                                                  DateTime?       @default(now()) @db.Timestamptz(6)
+  date_updated                                                  DateTime?       @default(now()) @db.Timestamptz(6)
+  user_created                                                  String?         @db.Uuid
+  user_updated                                                  String?         @db.Uuid
+  directus_users_directus_comments_user_createdTodirectus_users directus_users? @relation("directus_comments_user_createdTodirectus_users", fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_comments_user_created_foreign")
+  directus_users_directus_comments_user_updatedTodirectus_users directus_users? @relation("directus_comments_user_updatedTodirectus_users", fields: [user_updated], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_comments_user_updated_foreign")
+}
+
+model directus_dashboards {
+  id              String            @id @db.Uuid
+  name            String            @db.VarChar(255)
+  icon            String            @default("dashboard") @db.VarChar(64)
+  note            String?
+  date_created    DateTime?         @default(now()) @db.Timestamptz(6)
+  user_created    String?           @db.Uuid
+  color           String?           @db.VarChar(255)
+  directus_users  directus_users?   @relation(fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_dashboards_user_created_foreign")
+  directus_panels directus_panels[]
+}
+
+model directus_extensions {
+  enabled Boolean @default(true)
+  id      String  @id @db.Uuid
+  folder  String  @db.VarChar(255)
+  source  String  @db.VarChar(255)
+  bundle  String? @db.Uuid
+}
+
+model directus_fields {
+  id                 Int      @id @default(autoincrement())
+  collection         String   @db.VarChar(64)
+  field              String   @db.VarChar(64)
+  special            String?  @db.VarChar(64)
+  interface          String?  @db.VarChar(64)
+  options            Json?    @db.Json
+  display            String?  @db.VarChar(64)
+  display_options    Json?    @db.Json
+  readonly           Boolean  @default(false)
+  hidden             Boolean  @default(false)
+  sort               Int?
+  width              String?  @default("full") @db.VarChar(30)
+  translations       Json?    @db.Json
+  note               String?
+  conditions         Json?    @db.Json
+  required           Boolean? @default(false)
+  group              String?  @db.VarChar(64)
+  validation         Json?    @db.Json
+  validation_message String?
+  searchable         Boolean  @default(true)
+}
+
+model directus_files {
+  id                                                                    String              @id @db.Uuid
+  storage                                                               String              @db.VarChar(255)
+  filename_disk                                                         String?             @db.VarChar(255)
+  filename_download                                                     String              @db.VarChar(255)
+  title                                                                 String?             @db.VarChar(255)
+  type                                                                  String?             @db.VarChar(255)
+  folder                                                                String?             @db.Uuid
+  uploaded_by                                                           String?             @db.Uuid
+  created_on                                                            DateTime            @default(now()) @db.Timestamptz(6)
+  modified_by                                                           String?             @db.Uuid
+  modified_on                                                           DateTime            @default(now()) @db.Timestamptz(6)
+  charset                                                               String?             @db.VarChar(50)
+  filesize                                                              BigInt?
+  width                                                                 Int?
+  height                                                                Int?
+  duration                                                              Int?
+  embed                                                                 String?             @db.VarChar(200)
+  description                                                           String?
+  location                                                              String?
+  tags                                                                  String?
+  metadata                                                              Json?               @db.Json
+  focal_point_x                                                         Int?
+  focal_point_y                                                         Int?
+  tus_id                                                                String?             @db.VarChar(64)
+  tus_data                                                              Json?               @db.Json
+  uploaded_on                                                           DateTime?           @db.Timestamptz(6)
+  categories                                                            categories[]
+  directions_directions_bannerTodirectus_files                          directions[]        @relation("directions_bannerTodirectus_files")
+  directions_directions_posterTodirectus_files                          directions[]        @relation("directions_posterTodirectus_files")
+  directions_directions_small_posterTodirectus_files                    directions[]        @relation("directions_small_posterTodirectus_files")
+  directus_folders                                                      directus_folders?   @relation(fields: [folder], references: [id], onUpdate: NoAction, map: "directus_files_folder_foreign")
+  directus_users_directus_files_modified_byTodirectus_users             directus_users?     @relation("directus_files_modified_byTodirectus_users", fields: [modified_by], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_files_modified_by_foreign")
+  directus_users_directus_files_uploaded_byTodirectus_users             directus_users?     @relation("directus_files_uploaded_byTodirectus_users", fields: [uploaded_by], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_files_uploaded_by_foreign")
+  directus_settings_directus_settings_project_logoTodirectus_files      directus_settings[] @relation("directus_settings_project_logoTodirectus_files")
+  directus_settings_directus_settings_public_backgroundTodirectus_files directus_settings[] @relation("directus_settings_public_backgroundTodirectus_files")
+  directus_settings_directus_settings_public_faviconTodirectus_files    directus_settings[] @relation("directus_settings_public_faviconTodirectus_files")
+  directus_settings_directus_settings_public_foregroundTodirectus_files directus_settings[] @relation("directus_settings_public_foregroundTodirectus_files")
+  post_image                                                            post_image[]
+  posts_posts_bannerTodirectus_files                                    posts[]             @relation("posts_bannerTodirectus_files")
+  posts                                                                 posts[]
+  properties_properties_bannerTodirectus_files                          properties[]        @relation("properties_bannerTodirectus_files")
+  properties_properties_posterTodirectus_files                          properties[]        @relation("properties_posterTodirectus_files")
+  properties_files                                                      properties_files[]
+  rooms_files                                                           rooms_files[]
+  users                                                                 users[]
+}
+
+model directus_flows {
+  id                  String                @id @db.Uuid
+  name                String                @db.VarChar(255)
+  icon                String?               @db.VarChar(64)
+  color               String?               @db.VarChar(255)
+  description         String?
+  status              String                @default("active") @db.VarChar(255)
+  trigger             String?               @db.VarChar(255)
+  accountability      String?               @default("all") @db.VarChar(255)
+  options             Json?                 @db.Json
+  operation           String?               @unique(map: "directus_flows_operation_unique") @db.Uuid
+  date_created        DateTime?             @default(now()) @db.Timestamptz(6)
+  user_created        String?               @db.Uuid
+  directus_users      directus_users?       @relation(fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_flows_user_created_foreign")
+  directus_operations directus_operations[]
+  directus_webhooks   directus_webhooks[]
+}
+
+model directus_folders {
+  id                     String              @id @db.Uuid
+  name                   String              @db.VarChar(255)
+  parent                 String?             @db.Uuid
+  directus_files         directus_files[]
+  directus_folders       directus_folders?   @relation("directus_foldersTodirectus_folders", fields: [parent], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_folders_parent_foreign")
+  other_directus_folders directus_folders[]  @relation("directus_foldersTodirectus_folders")
+  directus_settings      directus_settings[]
+}
+
+model directus_migrations {
+  version   String    @id @db.VarChar(255)
+  name      String    @db.VarChar(255)
+  timestamp DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model directus_notifications {
+  id                                                              Int             @id @default(autoincrement())
+  timestamp                                                       DateTime?       @default(now()) @db.Timestamptz(6)
+  status                                                          String?         @default("inbox") @db.VarChar(255)
+  recipient                                                       String          @db.Uuid
+  sender                                                          String?         @db.Uuid
+  subject                                                         String          @db.VarChar(255)
+  message                                                         String?
+  collection                                                      String?         @db.VarChar(64)
+  item                                                            String?         @db.VarChar(255)
+  directus_users_directus_notifications_recipientTodirectus_users directus_users  @relation("directus_notifications_recipientTodirectus_users", fields: [recipient], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_notifications_recipient_foreign")
+  directus_users_directus_notifications_senderTodirectus_users    directus_users? @relation("directus_notifications_senderTodirectus_users", fields: [sender], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_notifications_sender_foreign")
+}
+
+model directus_operations {
+  id                                                                         String               @id @db.Uuid
+  name                                                                       String?              @db.VarChar(255)
+  key                                                                        String               @db.VarChar(255)
+  type                                                                       String               @db.VarChar(255)
+  position_x                                                                 Int
+  position_y                                                                 Int
+  options                                                                    Json?                @db.Json
+  resolve                                                                    String?              @unique(map: "directus_operations_resolve_unique") @db.Uuid
+  reject                                                                     String?              @unique(map: "directus_operations_reject_unique") @db.Uuid
+  flow                                                                       String               @db.Uuid
+  date_created                                                               DateTime?            @default(now()) @db.Timestamptz(6)
+  user_created                                                               String?              @db.Uuid
+  directus_flows                                                             directus_flows       @relation(fields: [flow], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_operations_flow_foreign")
+  directus_operations_directus_operations_rejectTodirectus_operations        directus_operations? @relation("directus_operations_rejectTodirectus_operations", fields: [reject], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_operations_reject_foreign")
+  other_directus_operations_directus_operations_rejectTodirectus_operations  directus_operations? @relation("directus_operations_rejectTodirectus_operations")
+  directus_operations_directus_operations_resolveTodirectus_operations       directus_operations? @relation("directus_operations_resolveTodirectus_operations", fields: [resolve], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_operations_resolve_foreign")
+  other_directus_operations_directus_operations_resolveTodirectus_operations directus_operations? @relation("directus_operations_resolveTodirectus_operations")
+  directus_users                                                             directus_users?      @relation(fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_operations_user_created_foreign")
+}
+
+model directus_panels {
+  id                  String              @id @db.Uuid
+  dashboard           String              @db.Uuid
+  name                String?             @db.VarChar(255)
+  icon                String?             @db.VarChar(64)
+  color               String?             @db.VarChar(10)
+  show_header         Boolean             @default(false)
+  note                String?
+  type                String              @db.VarChar(255)
+  position_x          Int
+  position_y          Int
+  width               Int
+  height              Int
+  options             Json?               @db.Json
+  date_created        DateTime?           @default(now()) @db.Timestamptz(6)
+  user_created        String?             @db.Uuid
+  directus_dashboards directus_dashboards @relation(fields: [dashboard], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_panels_dashboard_foreign")
+  directus_users      directus_users?     @relation(fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_panels_user_created_foreign")
+}
+
+model directus_permissions {
+  id                Int               @id @default(autoincrement())
+  collection        String            @db.VarChar(64)
+  action            String            @db.VarChar(10)
+  permissions       Json?             @db.Json
+  validation        Json?             @db.Json
+  presets           Json?             @db.Json
+  fields            String?
+  policy            String            @db.Uuid
+  directus_policies directus_policies @relation(fields: [policy], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_permissions_policy_foreign")
+}
+
+model directus_policies {
+  id                   String                 @id @db.Uuid
+  name                 String                 @db.VarChar(100)
+  icon                 String                 @default("badge") @db.VarChar(64)
+  description          String?
+  ip_access            String?
+  enforce_tfa          Boolean                @default(false)
+  admin_access         Boolean                @default(false)
+  app_access           Boolean                @default(false)
+  directus_access      directus_access[]
+  directus_permissions directus_permissions[]
+}
+
+model directus_presets {
+  id               Int             @id @default(autoincrement())
+  bookmark         String?         @db.VarChar(255)
+  user             String?         @db.Uuid
+  role             String?         @db.Uuid
+  collection       String?         @db.VarChar(64)
+  search           String?         @db.VarChar(100)
+  layout           String?         @default("tabular") @db.VarChar(100)
+  layout_query     Json?           @db.Json
+  layout_options   Json?           @db.Json
+  refresh_interval Int?
+  filter           Json?           @db.Json
+  icon             String?         @default("bookmark") @db.VarChar(64)
+  color            String?         @db.VarChar(255)
+  directus_roles   directus_roles? @relation(fields: [role], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_presets_role_foreign")
+  directus_users   directus_users? @relation(fields: [user], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_presets_user_foreign")
+}
+
+model directus_relations {
+  id                      Int     @id @default(autoincrement())
+  many_collection         String  @db.VarChar(64)
+  many_field              String  @db.VarChar(64)
+  one_collection          String? @db.VarChar(64)
+  one_field               String? @db.VarChar(64)
+  one_collection_field    String? @db.VarChar(64)
+  one_allowed_collections String?
+  junction_field          String? @db.VarChar(64)
+  sort_field              String? @db.VarChar(64)
+  one_deselect_action     String  @default("nullify") @db.VarChar(255)
+}
+
+model directus_revisions {
+  id                       Int                  @id @default(autoincrement())
+  activity                 Int
+  collection               String               @db.VarChar(64)
+  item                     String               @db.VarChar(255)
+  data                     Json?                @db.Json
+  delta                    Json?                @db.Json
+  parent                   Int?
+  version                  String?              @db.Uuid
+  directus_activity        directus_activity    @relation(fields: [activity], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_revisions_activity_foreign")
+  directus_revisions       directus_revisions?  @relation("directus_revisionsTodirectus_revisions", fields: [parent], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_revisions_parent_foreign")
+  other_directus_revisions directus_revisions[] @relation("directus_revisionsTodirectus_revisions")
+  directus_versions        directus_versions?   @relation(fields: [version], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_revisions_version_foreign")
+
+  @@index([parent], map: "directus_revisions_parent_index")
+}
+
+model directus_roles {
+  id                   String              @id @db.Uuid
+  name                 String              @db.VarChar(100)
+  icon                 String              @default("supervised_user_circle") @db.VarChar(64)
+  description          String?
+  parent               String?             @db.Uuid
+  directus_access      directus_access[]
+  directus_presets     directus_presets[]
+  directus_roles       directus_roles?     @relation("directus_rolesTodirectus_roles", fields: [parent], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_roles_parent_foreign")
+  other_directus_roles directus_roles[]    @relation("directus_rolesTodirectus_roles")
+  directus_settings    directus_settings[]
+  directus_shares      directus_shares[]
+  directus_users       directus_users[]
+}
+
+model directus_sessions {
+  token           String           @id @db.VarChar(64)
+  user            String?          @db.Uuid
+  expires         DateTime         @db.Timestamptz(6)
+  ip              String?          @db.VarChar(255)
+  user_agent      String?
+  share           String?          @db.Uuid
+  origin          String?          @db.VarChar(255)
+  next_token      String?          @db.VarChar(64)
+  directus_shares directus_shares? @relation(fields: [share], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_sessions_share_foreign")
+  directus_users  directus_users?  @relation(fields: [user], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_sessions_user_foreign")
+}
+
+model directus_settings {
+  id                                                                 Int               @id @default(autoincrement())
+  project_name                                                       String            @default("Directus") @db.VarChar(100)
+  project_url                                                        String?           @db.VarChar(255)
+  project_color                                                      String            @default("#6644FF") @db.VarChar(255)
+  project_logo                                                       String?           @db.Uuid
+  public_foreground                                                  String?           @db.Uuid
+  public_background                                                  String?           @db.Uuid
+  public_note                                                        String?
+  auth_login_attempts                                                Int?              @default(25)
+  auth_password_policy                                               String?           @db.VarChar(100)
+  storage_asset_transform                                            String?           @default("all") @db.VarChar(7)
+  storage_asset_presets                                              Json?             @db.Json
+  custom_css                                                         String?
+  storage_default_folder                                             String?           @db.Uuid
+  basemaps                                                           Json?             @db.Json
+  mapbox_key                                                         String?           @db.VarChar(255)
+  module_bar                                                         Json?             @db.Json
+  project_descriptor                                                 String?           @db.VarChar(100)
+  default_language                                                   String            @default("en-US") @db.VarChar(255)
+  custom_aspect_ratios                                               Json?             @db.Json
+  public_favicon                                                     String?           @db.Uuid
+  default_appearance                                                 String            @default("auto") @db.VarChar(255)
+  default_theme_light                                                String?           @db.VarChar(255)
+  theme_light_overrides                                              Json?             @db.Json
+  default_theme_dark                                                 String?           @db.VarChar(255)
+  theme_dark_overrides                                               Json?             @db.Json
+  report_error_url                                                   String?           @db.VarChar(255)
+  report_bug_url                                                     String?           @db.VarChar(255)
+  report_feature_url                                                 String?           @db.VarChar(255)
+  public_registration                                                Boolean           @default(false)
+  public_registration_verify_email                                   Boolean           @default(true)
+  public_registration_role                                           String?           @db.Uuid
+  public_registration_email_filter                                   Json?             @db.Json
+  visual_editor_urls                                                 Json?             @db.Json
+  project_id                                                         String?           @db.Uuid
+  mcp_enabled                                                        Boolean           @default(false)
+  mcp_allow_deletes                                                  Boolean           @default(false)
+  mcp_prompts_collection                                             String?           @db.VarChar(255)
+  mcp_system_prompt_enabled                                          Boolean           @default(true)
+  mcp_system_prompt                                                  String?
+  project_owner                                                      String?           @db.VarChar(255)
+  project_usage                                                      String?           @db.VarChar(255)
+  org_name                                                           String?           @db.VarChar(255)
+  product_updates                                                    Boolean?
+  project_status                                                     String?           @db.VarChar(255)
+  directus_files_directus_settings_project_logoTodirectus_files      directus_files?   @relation("directus_settings_project_logoTodirectus_files", fields: [project_logo], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_settings_project_logo_foreign")
+  directus_files_directus_settings_public_backgroundTodirectus_files directus_files?   @relation("directus_settings_public_backgroundTodirectus_files", fields: [public_background], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_settings_public_background_foreign")
+  directus_files_directus_settings_public_faviconTodirectus_files    directus_files?   @relation("directus_settings_public_faviconTodirectus_files", fields: [public_favicon], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_settings_public_favicon_foreign")
+  directus_files_directus_settings_public_foregroundTodirectus_files directus_files?   @relation("directus_settings_public_foregroundTodirectus_files", fields: [public_foreground], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_settings_public_foreground_foreign")
+  directus_roles                                                     directus_roles?   @relation(fields: [public_registration_role], references: [id], onUpdate: NoAction, map: "directus_settings_public_registration_role_foreign")
+  directus_folders                                                   directus_folders? @relation(fields: [storage_default_folder], references: [id], onUpdate: NoAction, map: "directus_settings_storage_default_folder_foreign")
+}
+
+model directus_shares {
+  id                   String               @id @db.Uuid
+  name                 String?              @db.VarChar(255)
+  collection           String               @db.VarChar(64)
+  item                 String               @db.VarChar(255)
+  role                 String?              @db.Uuid
+  password             String?              @db.VarChar(255)
+  user_created         String?              @db.Uuid
+  date_created         DateTime?            @default(now()) @db.Timestamptz(6)
+  date_start           DateTime?            @db.Timestamptz(6)
+  date_end             DateTime?            @db.Timestamptz(6)
+  times_used           Int?                 @default(0)
+  max_uses             Int?
+  directus_sessions    directus_sessions[]
+  directus_collections directus_collections @relation(fields: [collection], references: [collection], onDelete: Cascade, onUpdate: NoAction, map: "directus_shares_collection_foreign")
+  directus_roles       directus_roles?      @relation(fields: [role], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "directus_shares_role_foreign")
+  directus_users       directus_users?      @relation(fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_shares_user_created_foreign")
+}
+
+model directus_translations {
+  id       String @id @db.Uuid
+  language String @db.VarChar(255)
+  key      String @db.VarChar(255)
+  value    String
+}
+
+model directus_users {
+  id                                                                      String                   @id @db.Uuid
+  first_name                                                              String?                  @db.VarChar(50)
+  last_name                                                               String?                  @db.VarChar(50)
+  email                                                                   String?                  @unique(map: "directus_users_email_unique") @db.VarChar(128)
+  password                                                                String?                  @db.VarChar(255)
+  location                                                                String?                  @db.VarChar(255)
+  title                                                                   String?                  @db.VarChar(50)
+  description                                                             String?
+  tags                                                                    Json?                    @db.Json
+  avatar                                                                  String?                  @db.Uuid
+  language                                                                String?                  @db.VarChar(255)
+  tfa_secret                                                              String?                  @db.VarChar(255)
+  status                                                                  String                   @default("active") @db.VarChar(16)
+  role                                                                    String?                  @db.Uuid
+  token                                                                   String?                  @unique(map: "directus_users_token_unique") @db.VarChar(255)
+  last_access                                                             DateTime?                @db.Timestamptz(6)
+  last_page                                                               String?                  @db.VarChar(255)
+  provider                                                                String                   @default("default") @db.VarChar(128)
+  external_identifier                                                     String?                  @unique(map: "directus_users_external_identifier_unique") @db.VarChar(255)
+  auth_data                                                               Json?                    @db.Json
+  email_notifications                                                     Boolean?                 @default(true)
+  appearance                                                              String?                  @db.VarChar(255)
+  theme_dark                                                              String?                  @db.VarChar(255)
+  theme_light                                                             String?                  @db.VarChar(255)
+  theme_light_overrides                                                   Json?                    @db.Json
+  theme_dark_overrides                                                    Json?                    @db.Json
+  text_direction                                                          String                   @default("auto") @db.VarChar(255)
+  directus_access                                                         directus_access[]
+  directus_comments_directus_comments_user_createdTodirectus_users        directus_comments[]      @relation("directus_comments_user_createdTodirectus_users")
+  directus_comments_directus_comments_user_updatedTodirectus_users        directus_comments[]      @relation("directus_comments_user_updatedTodirectus_users")
+  directus_dashboards                                                     directus_dashboards[]
+  directus_files_directus_files_modified_byTodirectus_users               directus_files[]         @relation("directus_files_modified_byTodirectus_users")
+  directus_files_directus_files_uploaded_byTodirectus_users               directus_files[]         @relation("directus_files_uploaded_byTodirectus_users")
+  directus_flows                                                          directus_flows[]
+  directus_notifications_directus_notifications_recipientTodirectus_users directus_notifications[] @relation("directus_notifications_recipientTodirectus_users")
+  directus_notifications_directus_notifications_senderTodirectus_users    directus_notifications[] @relation("directus_notifications_senderTodirectus_users")
+  directus_operations                                                     directus_operations[]
+  directus_panels                                                         directus_panels[]
+  directus_presets                                                        directus_presets[]
+  directus_sessions                                                       directus_sessions[]
+  directus_shares                                                         directus_shares[]
+  directus_roles                                                          directus_roles?          @relation(fields: [role], references: [id], onUpdate: NoAction, map: "directus_users_role_foreign")
+  directus_versions_directus_versions_user_createdTodirectus_users        directus_versions[]      @relation("directus_versions_user_createdTodirectus_users")
+  directus_versions_directus_versions_user_updatedTodirectus_users        directus_versions[]      @relation("directus_versions_user_updatedTodirectus_users")
+}
+
+model directus_versions {
+  id                                                            String               @id @db.Uuid
+  key                                                           String               @db.VarChar(64)
+  name                                                          String?              @db.VarChar(255)
+  collection                                                    String               @db.VarChar(64)
+  item                                                          String               @db.VarChar(255)
+  hash                                                          String?              @db.VarChar(255)
+  date_created                                                  DateTime?            @default(now()) @db.Timestamptz(6)
+  date_updated                                                  DateTime?            @default(now()) @db.Timestamptz(6)
+  user_created                                                  String?              @db.Uuid
+  user_updated                                                  String?              @db.Uuid
+  delta                                                         Json?                @db.Json
+  directus_revisions                                            directus_revisions[]
+  directus_collections                                          directus_collections @relation(fields: [collection], references: [collection], onDelete: Cascade, onUpdate: NoAction, map: "directus_versions_collection_foreign")
+  directus_users_directus_versions_user_createdTodirectus_users directus_users?      @relation("directus_versions_user_createdTodirectus_users", fields: [user_created], references: [id], onUpdate: NoAction, map: "directus_versions_user_created_foreign")
+  directus_users_directus_versions_user_updatedTodirectus_users directus_users?      @relation("directus_versions_user_updatedTodirectus_users", fields: [user_updated], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "directus_versions_user_updated_foreign")
+}
+
+model directus_webhooks {
+  id                            Int             @id @default(autoincrement())
+  name                          String          @db.VarChar(255)
+  method                        String          @default("POST") @db.VarChar(10)
+  url                           String          @db.VarChar(255)
+  status                        String          @default("active") @db.VarChar(10)
+  data                          Boolean         @default(true)
+  actions                       String          @db.VarChar(100)
+  collections                   String          @db.VarChar(255)
+  headers                       Json?           @db.Json
+  was_active_before_deprecation Boolean         @default(false)
+  migrated_flow                 String?         @db.Uuid
+  directus_flows                directus_flows? @relation(fields: [migrated_flow], references: [id], onUpdate: NoAction, map: "directus_webhooks_migrated_flow_foreign")
+}
+
+model home_page {
+  id                                                     Int          @id @default(autoincrement())
+  updated_at                                             DateTime?    @db.Timestamptz(6)
+  seo                                                    Int?
+  home_categories                                        Int?
+  home_directions                                        Int?
+  home_posts                                             Int?
+  categories                                             categories[]
+  directions_directions_home_page_featured_idTohome_page directions[] @relation("directions_home_page_featured_idTohome_page")
+  directions_directions_home_page_idTohome_page          directions[] @relation("directions_home_page_idTohome_page")
+  sliders_home_page_home_categoriesTosliders             sliders?     @relation("home_page_home_categoriesTosliders", fields: [home_categories], references: [id], onUpdate: NoAction, map: "home_page_home_categories_foreign")
+  sliders_home_page_home_directionsTosliders             sliders?     @relation("home_page_home_directionsTosliders", fields: [home_directions], references: [id], onUpdate: NoAction, map: "home_page_home_directions_foreign")
+  sliders_home_page_home_postsTosliders                  sliders?     @relation("home_page_home_postsTosliders", fields: [home_posts], references: [id], onUpdate: NoAction, map: "home_page_home_posts_foreign")
+  seo_home_page_seoToseo                                 seo?         @relation("home_page_seoToseo", fields: [seo], references: [id], onUpdate: NoAction, map: "home_page_seo_foreign")
+  posts                                                  posts[]
+}
+
+model locations {
+  id           Int          @id @default(autoincrement())
+  country      String       @db.VarChar(255)
+  city         String       @db.VarChar(255)
+  lat          String       @db.VarChar(255)
+  lng          String       @db.VarChar(255)
+  full_address String       @db.VarChar(255)
+  properties   properties[]
+}
+
+model posts {
+  id                                          Int                   @id @default(autoincrement())
+  created_at                                  DateTime?             @db.Timestamptz(6)
+  updated_at                                  DateTime?             @db.Timestamptz(6)
+  home_page_id                                Int?
+  name                                        String                @db.VarChar(255)
+  slug                                        String                @unique(map: "posts_slug_unique") @db.VarChar(255)
+  short_name                                  String                @db.VarChar(255)
+  excerpt                                     String
+  duration                                    Int
+  poster                                      String                @db.Uuid
+  banner                                      String                @db.Uuid
+  rubric_id                                   Int
+  seo                                         Int
+  content                                     Json                  @db.Json
+  sections                                    Json                  @db.Json
+  directus_files_posts_bannerTodirectus_files directus_files        @relation("posts_bannerTodirectus_files", fields: [banner], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "posts_banner_foreign")
+  home_page                                   home_page?            @relation(fields: [home_page_id], references: [id], onUpdate: NoAction, map: "posts_home_page_id_foreign")
+  directus_files                              directus_files        @relation(fields: [poster], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "posts_poster_foreign")
+  rubrics                                     rubrics               @relation(fields: [rubric_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "posts_rubric_id_foreign")
+  seo_posts_seoToseo                          seo                   @relation("posts_seoToseo", fields: [seo], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "posts_seo_foreign")
+  posts_content_nodes                         posts_content_nodes[]
+  posts_directions                            posts_directions[]
+  sliders_posts                               sliders_posts[]
+}
+
+model prices {
+  id         Int         @id @default(autoincrement())
+  year       Int
+  month      Int
+  price      Int
+  property   Int?
+  room       Int?
+  properties properties? @relation(fields: [property], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "prices_property_foreign")
+  rooms      rooms?      @relation(fields: [room], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "prices_room_foreign")
+}
+
+model properties {
+  id                                               Int                                 @id @default(autoincrement())
+  created_at                                       DateTime?                           @db.Timestamptz(6)
+  updated_at                                       DateTime?                           @db.Timestamptz(6)
+  name                                             String                              @unique(map: "properties_name_unique") @db.VarChar(255)
+  slug                                             String                              @unique(map: "properties_slug_unique") @db.VarChar(255)
+  category                                         Int
+  direction                                        Int
+  average_rating                                   Float?                              @db.Real
+  poster                                           String                              @db.Uuid
+  banner                                           String                              @db.Uuid
+  location                                         Int
+  seo                                              Int
+  owner                                            Int
+  description                                      String
+  accept_children                                  String                              @db.VarChar(255)
+  accept_animals                                   String                              @db.VarChar(255)
+  accept_smoking                                   String                              @db.VarChar(255)
+  prepayment                                       String?                             @db.VarChar(255)
+  cancellation_policy                              String?
+  arrival                                          DateTime                            @db.Time(6)
+  departure                                        DateTime                            @db.Time(6)
+  paid_until                                       DateTime?                           @db.Date
+  accordions                                       accordions[]
+  favorites                                        favorites[]
+  prices                                           prices[]
+  directus_files_properties_bannerTodirectus_files directus_files                      @relation("properties_bannerTodirectus_files", fields: [banner], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "properties_banner_foreign")
+  categories                                       categories                          @relation(fields: [category], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "properties_category_foreign")
+  directions                                       directions                          @relation(fields: [direction], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "properties_direction_foreign")
+  locations                                        locations                           @relation(fields: [location], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "properties_location_foreign")
+  users                                            users                               @relation(fields: [owner], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "properties_owner_foreign")
+  directus_files_properties_posterTodirectus_files directus_files                      @relation("properties_posterTodirectus_files", fields: [poster], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "properties_poster_foreign")
+  seo_properties_seoToseo                          seo                                 @relation("properties_seoToseo", fields: [seo], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "properties_seo_foreign")
+  properties_files                                 properties_files[]
+  properties_property_features_item                properties_property_features_item[]
+  properties_users                                 properties_users[]
+  requests                                         requests[]
+  reviews                                          reviews[]
+  rooms                                            rooms[]
+  sliders_properties                               sliders_properties[]
+  users_properties                                 users_properties[]
+  views                                            views[]
+  websites                                         websites[]
+}
+
+model properties_files {
+  id                Int             @id @default(autoincrement())
+  properties_id     Int?
+  directus_files_id String?         @db.Uuid
+  directus_files    directus_files? @relation(fields: [directus_files_id], references: [id], onUpdate: NoAction, map: "properties_files_directus_files_id_foreign")
+  properties        properties?     @relation(fields: [properties_id], references: [id], onUpdate: NoAction, map: "properties_files_properties_id_foreign")
+}
+
+model properties_property_features_item {
+  id                        Int                     @id @default(autoincrement())
+  properties_id             Int?
+  property_features_item_id Int?
+  properties                properties?             @relation(fields: [properties_id], references: [id], onUpdate: NoAction, map: "properties_property_features_item_properties_id_foreign")
+  property_features_item    property_features_item? @relation(fields: [property_features_item_id], references: [id], onUpdate: NoAction, map: "properties_property_features_item_property__40009f44_foreign")
+}
+
+model properties_users {
+  id            Int         @id @default(autoincrement())
+  properties_id Int?
+  users_id      Int?
+  properties    properties? @relation(fields: [properties_id], references: [id], onUpdate: NoAction, map: "properties_users_properties_id_foreign")
+  users         users?      @relation(fields: [users_id], references: [id], onUpdate: NoAction, map: "properties_users_users_id_foreign")
+}
+
+model property_features {
+  id                     Int                      @id @default(autoincrement())
+  created_at             DateTime?                @db.Timestamptz(6)
+  updated_at             DateTime?                @db.Timestamptz(6)
+  name                   String                   @db.VarChar(255)
+  property_features_item property_features_item[]
+}
+
+model property_features_item {
+  id                                Int                                 @id @default(autoincrement())
+  name                              String                              @db.VarChar(255)
+  group_id                          Int?
+  icon                              String
+  slug                              String                              @unique(map: "property_features_item_slug_unique") @db.VarChar(255)
+  properties_property_features_item properties_property_features_item[]
+  property_features                 property_features?                  @relation(fields: [group_id], references: [id], onUpdate: NoAction, map: "property_features_item_group_id_foreign")
+}
+
+model reviews {
+  id         Int        @id @default(autoincrement())
+  created_at DateTime?  @db.Timestamptz(6)
+  updated_at DateTime?  @db.Timestamptz(6)
+  property   Int
+  comment    String
+  author     Int
+  reply      String?
+  rating     Int
+  status     String     @default("draft") @db.VarChar(255)
+  users      users      @relation(fields: [author], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "reviews_author_foreign")
+  properties properties @relation(fields: [property], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "reviews_property_foreign")
+}
+
+model room_features {
+  id                 Int                  @id @default(autoincrement())
+  created_at         DateTime?            @db.Timestamptz(6)
+  updated_at         DateTime?            @db.Timestamptz(6)
+  name               String               @db.VarChar(255)
+  room_features_item room_features_item[]
+}
+
+model room_features_item {
+  id                       Int                        @id @default(autoincrement())
+  name                     String                     @unique(map: "room_features_item_name_unique") @db.VarChar(255)
+  group_id                 Int
+  icon                     String
+  slug                     String                     @unique(map: "room_features_item_slug_unique") @db.VarChar(255)
+  room_features            room_features              @relation(fields: [group_id], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "room_features_item_group_id_foreign")
+  rooms_room_features_item rooms_room_features_item[]
+}
+
+model rooms {
+  id                       Int                        @id @default(autoincrement())
+  updated_at               DateTime?                  @db.Timestamptz(6)
+  property_id              Int
+  name                     String                     @db.VarChar(255)
+  rooms_count              Int
+  extra_beds_count         Int
+  area                     Int
+  guests_count             Int
+  created_at               DateTime?                  @db.Timestamptz(6)
+  prices                   prices[]
+  requests                 requests[]
+  properties               properties                 @relation(fields: [property_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "rooms_property_id_foreign")
+  rooms_beds               rooms_beds[]
+  rooms_files              rooms_files[]
+  rooms_room_features_item rooms_room_features_item[]
+}
+
+model rooms_files {
+  id                Int             @id @default(autoincrement())
+  rooms_id          Int?
+  directus_files_id String?         @db.Uuid
+  directus_files    directus_files? @relation(fields: [directus_files_id], references: [id], onUpdate: NoAction, map: "rooms_files_directus_files_id_foreign")
+  rooms             rooms?          @relation(fields: [rooms_id], references: [id], onUpdate: NoAction, map: "rooms_files_rooms_id_foreign")
+}
+
+model rooms_room_features_item {
+  id                    Int                 @id @default(autoincrement())
+  rooms_id              Int?
+  room_features_item_id Int?
+  room_features_item    room_features_item? @relation(fields: [room_features_item_id], references: [id], onUpdate: NoAction, map: "rooms_room_features_item_room_features_item_id_foreign")
+  rooms                 rooms?              @relation(fields: [rooms_id], references: [id], onUpdate: NoAction, map: "rooms_room_features_item_rooms_id_foreign")
+}
+
+model seo {
+  id                             Int          @id @default(autoincrement())
+  title                          String       @db.VarChar(70)
+  description                    String
+  blog_page_blog_page_seoToseo   blog_page[]  @relation("blog_page_seoToseo")
+  directions_directions_seoToseo directions[] @relation("directions_seoToseo")
+  home_page_home_page_seoToseo   home_page[]  @relation("home_page_seoToseo")
+  posts_posts_seoToseo           posts[]      @relation("posts_seoToseo")
+  properties_properties_seoToseo properties[] @relation("properties_seoToseo")
+  rubrics_rubrics_seoToseo       rubrics[]    @relation("rubrics_seoToseo")
+}
+
+model sliders {
+  id                                           Int                  @id @default(autoincrement())
+  key                                          String               @db.VarChar(255)
+  heading                                      String?              @db.VarChar(255)
+  slogan                                       String?              @db.VarChar(255)
+  description                                  String?
+  home_page_home_page_home_categoriesTosliders home_page[]          @relation("home_page_home_categoriesTosliders")
+  home_page_home_page_home_directionsTosliders home_page[]          @relation("home_page_home_directionsTosliders")
+  home_page_home_page_home_postsTosliders      home_page[]          @relation("home_page_home_postsTosliders")
+  sliders_categories                           sliders_categories[]
+  sliders_directions                           sliders_directions[]
+  sliders_posts                                sliders_posts[]
+  sliders_properties                           sliders_properties[]
+}
+
+model sliders_categories {
+  id            Int         @id @default(autoincrement())
+  sliders_id    Int?
+  categories_id Int?
+  categories    categories? @relation(fields: [categories_id], references: [id], onUpdate: NoAction, map: "sliders_categories_categories_id_foreign")
+  sliders       sliders?    @relation(fields: [sliders_id], references: [id], onUpdate: NoAction, map: "sliders_categories_sliders_id_foreign")
+}
+
+model sliders_directions {
+  id            Int         @id @default(autoincrement())
+  sliders_id    Int?
+  directions_id Int?
+  directions    directions? @relation(fields: [directions_id], references: [id], onUpdate: NoAction, map: "sliders_directions_directions_id_foreign")
+  sliders       sliders?    @relation(fields: [sliders_id], references: [id], onUpdate: NoAction, map: "sliders_directions_sliders_id_foreign")
+}
+
+model sliders_posts {
+  id         Int      @id @default(autoincrement())
+  sliders_id Int?
+  posts_id   Int?
+  posts      posts?   @relation(fields: [posts_id], references: [id], onUpdate: NoAction, map: "sliders_posts_posts_id_foreign")
+  sliders    sliders? @relation(fields: [sliders_id], references: [id], onUpdate: NoAction, map: "sliders_posts_sliders_id_foreign")
+}
+
+model sliders_properties {
+  id            Int         @id @default(autoincrement())
+  sliders_id    Int?
+  properties_id Int?
+  properties    properties? @relation(fields: [properties_id], references: [id], onUpdate: NoAction, map: "sliders_properties_properties_id_foreign")
+  sliders       sliders?    @relation(fields: [sliders_id], references: [id], onUpdate: NoAction, map: "sliders_properties_sliders_id_foreign")
+}
+
+model users {
+  id               Int                @id @default(autoincrement())
+  created_at       DateTime?          @db.Timestamptz(6)
+  updated_at       DateTime?          @db.Timestamptz(6)
+  first_name       String             @db.VarChar(100)
+  last_name        String             @db.VarChar(100)
+  phone            String             @unique(map: "users_phone_unique") @db.VarChar(255)
+  email            String             @unique(map: "users_email_unique") @db.VarChar(255)
+  password         String             @db.VarChar(255)
+  avatar           String             @default(dbgenerated("'ea54f315-0222-4a82-90a9-2d6bbd6a625d'::uuid")) @db.Uuid
+  website          String?            @unique(map: "users_website_unique") @db.VarChar(255)
+  telegram         String?            @unique(map: "users_telegram_unique") @db.VarChar(255)
+  whatsapp         String?            @unique(map: "users_whatsapp_unique") @db.VarChar(255)
+  viber            String?            @unique(map: "users_viber_unique") @db.VarChar(255)
+  favorites        favorites[]
+  properties       properties[]
+  properties_users properties_users[]
+  requests         requests[]
+  reviews          reviews[]
+  directus_files   directus_files     @relation(fields: [avatar], references: [id], onDelete: SetDefault, onUpdate: NoAction, map: "users_avatar_foreign")
+  users_properties users_properties[]
+}
+
+model users_properties {
+  id            Int         @id @default(autoincrement())
+  users_id      Int?
+  properties_id Int?
+  properties    properties? @relation(fields: [properties_id], references: [id], onUpdate: NoAction, map: "users_properties_properties_id_foreign")
+  users         users?      @relation(fields: [users_id], references: [id], onUpdate: NoAction, map: "users_properties_users_id_foreign")
+}
+
+model favorites {
+  id            Int         @id @default(autoincrement())
+  users_id      Int?
+  properties_id Int?
+  properties    properties? @relation(fields: [properties_id], references: [id], onUpdate: NoAction, map: "favorites_properties_id_foreign")
+  users         users?      @relation(fields: [users_id], references: [id], onUpdate: NoAction, map: "favorites_users_id_foreign")
+}
+
+model verifications {
+  id         Int       @id @default(autoincrement())
+  created_at DateTime? @db.Timestamptz(6)
+  email      String    @unique(map: "verifications_email_unique") @db.VarChar(255)
+  code       String    @db.VarChar(255)
+  expires_at DateTime  @db.Timestamptz(6)
+}
+
+model requests {
+  id           Int         @id @default(autoincrement())
+  created_at   DateTime?   @db.Timestamptz(6)
+  entry_date   DateTime    @db.Date
+  exit_date    DateTime    @db.Date
+  guests_count Int
+  comment      String?
+  user         Int?
+  room         Int?
+  status       String      @default("published") @db.VarChar(255)
+  property     Int?
+  website      Int?
+  name         String      @db.VarChar(255)
+  phone        String      @db.VarChar(255)
+  properties   properties? @relation(fields: [property], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "requests_property_foreign")
+  rooms        rooms?      @relation(fields: [room], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "requests_room_foreign")
+  users        users?      @relation(fields: [user], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "requests_user_foreign")
+  websites     websites?   @relation(fields: [website], references: [id], onUpdate: NoAction, map: "requests_website_foreign")
+}
+
+model rooms_beds {
+  id      Int    @id @default(autoincrement())
+  count   Int
+  bed     Int
+  room_id Int?
+  beds    beds   @relation(fields: [bed], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "rooms_beds_bed_foreign")
+  rooms   rooms? @relation(fields: [room_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "rooms_beds_room_id_foreign")
+}
+
+model blog_page {
+  id                     Int @id @default(autoincrement())
+  seo                    Int
+  seo_blog_page_seoToseo seo @relation("blog_page_seoToseo", fields: [seo], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "blog_page_seo_foreign")
+}
+
+model post_image {
+  id             Int            @id @default(autoincrement())
+  alt            String         @db.VarChar(255)
+  file           String         @db.Uuid
+  directus_files directus_files @relation(fields: [file], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "post_image_file_foreign")
+}
+
+model posts_content_nodes {
+  id         String  @id @db.Uuid
+  item       String? @db.VarChar(255)
+  node       String? @db.VarChar(255)
+  posts_id   Int?
+  collection String? @db.VarChar(255)
+  posts      posts?  @relation(fields: [posts_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "posts_content_nodes_posts_id_foreign")
+}
+
+model posts_directions {
+  id            Int         @id @default(autoincrement())
+  posts_id      Int?
+  directions_id Int?
+  directions    directions? @relation(fields: [directions_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "posts_directions_directions_id_foreign")
+  posts         posts?      @relation(fields: [posts_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "posts_directions_posts_id_foreign")
+}
+
+model rubrics {
+  id                   Int       @id @default(autoincrement())
+  created_at           DateTime? @db.Timestamptz(6)
+  updated_at           DateTime? @db.Timestamptz(6)
+  name                 String    @unique(map: "rubrics_name_unique") @db.VarChar(255)
+  slug                 String    @unique(map: "rubrics_slug_unique") @db.VarChar(255)
+  seo                  Int
+  posts                posts[]
+  seo_rubrics_seoToseo seo       @relation("rubrics_seoToseo", fields: [seo], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "rubrics_seo_foreign")
+}
+
+model seo_blocks {
+  id          Int          @id @default(autoincrement())
+  description String?
+  directions  directions[]
+}
+
+model views {
+  id         Int         @id @default(autoincrement())
+  viewed_at  DateTime?   @db.Timestamptz(6)
+  property   Int?
+  website    Int?
+  properties properties? @relation(fields: [property], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "views_property_foreign")
+  websites   websites?   @relation(fields: [website], references: [id], onUpdate: NoAction, map: "views_website_foreign")
+}
+
+model promocodes {
+  id           Int       @id @default(autoincrement())
+  created_at   DateTime? @db.Timestamptz(6)
+  code         String    @unique(map: "promocodes_code_unique") @db.VarChar(255)
+  percent      Int?
+  fixed_amount Int?
+}
+
+model websites {
+  id           Int         @id @default(autoincrement())
+  created_at   DateTime?   @db.Timestamptz(6)
+  subdomain    String      @unique(map: "websites_subdomain_unique") @db.VarChar(255)
+  property     Int?
+  subdomain_id String      @unique(map: "websites_subdomain_id_unique") @db.VarChar(255)
+  requests     requests[]
+  views        views[]
+  properties   properties? @relation(fields: [property], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "websites_property_foreign")
+}

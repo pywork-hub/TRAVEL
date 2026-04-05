@@ -1,0 +1,40 @@
+.row {
+	@apply flex gap-2;
+}
+.input {
+	@apply py-4 px-7 border;
+	font-size: 15px;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.submit {
+	@apply btn-blue w-fit mx-auto font-medium;
+	min-width: 150px;
+	font-size: 15px;
+	border-radius: 5px;
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+
+@media (max-width: 800px) {
+	.input,
+	.submit {
+		font-size: 14px;
+	}
+	.input {
+		@apply py-3;
+	}
+}
+
+@media (max-width: 500px) {
+	.row {
+		@apply flex-col;
+	}
+	.submit {
+		@apply w-full h-11;
+	}
+}

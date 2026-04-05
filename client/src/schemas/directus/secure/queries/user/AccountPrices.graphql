@@ -1,0 +1,35 @@
+query AccountPrices(
+	$filter: properties_filter!
+	$userEmail: String!
+	$year: GraphQLStringOrFloat!
+	$currentMonth: GraphQLStringOrFloat!
+) {
+	dashboard: properties(filter: $filter, limit: 1, sort: "created_at") {
+		id
+		rooms {
+			id
+			name
+			prices(
+				filter: {
+					_and: [{ year: { _eq: $year } }, { month: { _gte: $currentMonth } }]
+				}
+				sort: ["year", "month"]
+			) {
+				price
+				month
+				year
+			}
+		}
+	}
+
+	properties(
+		filter: { owner: { email: { _eq: $userEmail } } }
+		sort: "created_at"
+	) {
+		id
+		name
+		category {
+			name_singular
+		}
+	}
+}

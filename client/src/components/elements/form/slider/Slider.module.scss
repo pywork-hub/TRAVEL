@@ -1,0 +1,19 @@
+.slider {
+	@apply relative h-1.5 mx-auto;
+	width: calc(100% - 26px);
+}
+.track {
+	@apply w-full h-1.5 absolute top-1/2 -translate-y-1/2 rounded-full;
+	background: #e6e6e6;
+}
+.range {
+	@apply h-full absolute top-1/2 -translate-y-1/2 rounded-full bg-blue;
+}
+.thumb {
+	@apply absolute top-1/2 cursor-pointer select-none touch-none border-white rounded-full bg-blue;
+	width: 18px;
+	height: 18px;
+	transform: translate(-50%, -50%);
+	border-width: 6px;
+	box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+}

@@ -1,0 +1,28 @@
+#import "../image/Image.graphql"
+
+fragment CatalogProperty on properties {
+	id
+	name
+	slug
+	average_rating
+	location {
+		full_address
+	}
+	files(limit: 5) {
+		directus_files_id {
+			...Image
+		}
+	}
+	files_func {
+		count
+	}
+	features(limit: 4) {
+		property_features_item_id {
+			icon
+			name
+		}
+	}
+	category {
+		name_singular
+	}
+}

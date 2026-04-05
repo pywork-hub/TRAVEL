@@ -1,0 +1,24 @@
+#import "../image/Image.graphql"
+
+fragment Review on reviews {
+	id
+	rating
+	comment
+	reply
+	author {
+		first_name
+		last_name
+		avatar {
+			...Image
+		}
+	}
+	property {
+		owner {
+			first_name
+			last_name
+			avatar {
+				...Image
+			}
+		}
+	}
+}

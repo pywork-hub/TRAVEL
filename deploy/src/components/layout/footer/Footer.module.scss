@@ -1,0 +1,196 @@
+.footer {
+	@apply border-t;
+	border-top-color: #e6e6e6;
+}
+.wrapper {
+	@apply pt-7 pb-12 justify-between;
+}
+.bottom {
+	@apply justify-between pb-10;
+}
+.wrapper,
+.bottom {
+	@apply flex items-start gap-36;
+}
+.logo {
+	@apply mb-10 flex items-center gap-2.5;
+}
+.icon > svg {
+	width: 180px;
+}
+.name {
+	@apply relative flex flex-col pr-4 mr-1.5;
+	max-width: 250px;
+
+	> span {
+		@apply text-ellipsis leading-none;
+
+		&:first-child {
+			@apply font-semibold leading-md;
+			font-size: 18px;
+		}
+
+		&:last-child {
+			@apply font-bold;
+			font-size: 30px;
+		}
+	}
+
+	&::after {
+		@apply bg-blue my-auto absolute top-0 bottom-0 right-0;
+		content: '';
+		width: 1px;
+		height: 50px;
+	}
+}
+.copyright {
+	@apply flex items-center gap-6;
+}
+.note > span {
+	@apply underline underline-offset-4 font-bold;
+}
+.description,
+.work,
+.copyright,
+.policies {
+	font-size: 15px;
+}
+.description {
+	@apply pt-4 pb-2;
+	max-width: 170px;
+}
+.phone {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.menu {
+	@apply flex flex-col items-start gap-2;
+}
+.button {
+	@apply btn-blue px-11 rounded-full;
+	height: 50px;
+}
+.policies {
+	@apply flex items-center gap-5;
+}
+.description,
+.work,
+.button,
+.copyright,
+.menu,
+.policies {
+	@apply font-medium;
+}
+
+@media (max-width: 1500px) {
+	.name > span:last-child {
+		font-size: 24px;
+	}
+	.wrapper,
+	.bottom {
+		@apply gap-20;
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		font-size: 15px;
+	}
+	.description,
+	.work,
+	.copyright,
+	.policies {
+		font-size: 14px;
+	}
+	.phone {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.wrapper,
+	.box {
+		gap: 70px;
+	}
+	.wrapper,
+	.bottom {
+		@apply flex-col items-center;
+	}
+	.about {
+		@apply text-center;
+	}
+	.wrapper {
+		@apply pb-6 gap-6;
+	}
+	.bottom {
+		@apply gap-3;
+	}
+}
+
+@media (max-width: 800px) {
+	.wrapper {
+		font-size: 14px;
+	}
+	.bottom {
+		@apply pb-5;
+	}
+}
+
+@media (max-width: 700px) {
+	.wrapper {
+		@apply flex-col items-stretch pb-6;
+	}
+	.wrapper,
+	.box {
+		@apply gap-6;
+	}
+	.buttons {
+		@apply gap-3;
+	}
+	.icon > svg {
+		width: 160px;
+	}
+}
+
+@media (max-width: 700px) {
+	.policies {
+		@apply flex-col gap-1.5;
+	}
+	.logo {
+		@apply flex-col-reverse gap-5 mb-5;
+	}
+	.name {
+		@apply text-center pr-0 pt-3;
+
+		&::after {
+			@apply w-full m-0;
+			height: 1px;
+		}
+
+		> span {
+			&:first-child {
+				@apply mb-1.5;
+				font-size: 16px;
+			}
+
+			&:last-child {
+				font-size: 18px;
+			}
+		}
+	}
+}
+
+@media (max-width: 400px) {
+	.copyright {
+		@apply flex-col-reverse items-center gap-3;
+	}
+	.bottom {
+		@apply flex-col-reverse text-center;
+	}
+	.wrapper {
+		@apply gap-4;
+	}
+	.box {
+		@apply flex-col;
+	}
+}

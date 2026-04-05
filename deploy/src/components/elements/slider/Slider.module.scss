@@ -1,0 +1,15 @@
+.slider {
+	@apply flex items-start cursor-grab;
+
+	&::-webkit-scrollbar {
+		@apply hidden;
+	}
+}
+
+@media (max-width: 1000px) {
+	.slider {
+		@apply overflow-y-hidden overflow-x-auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+}

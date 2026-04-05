@@ -1,0 +1,26 @@
+#import "../../../fragments/post/BlogPost.graphql"
+
+query CurrentPost($slug: String!) {
+	posts(filter: { slug: { _eq: $slug } }) {
+		created_at_func {
+			day
+			month
+			year
+		}
+		name
+		short_name
+		slug
+		duration
+		content
+		sections
+		rubric_id {
+			slug
+			posts(limit: 20, filter: { slug: { _neq: $slug } }, sort: "created_at") {
+				...BlogPost
+			}
+			allPosts: posts(filter: { slug: { _neq: $slug } }) {
+				id
+			}
+		}
+	}
+}

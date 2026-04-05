@@ -1,0 +1,6 @@
+query SearchDirections($filter: directions_filter) {
+	directions(filter: $filter, limit: 10, sort: "created_at") {
+		short_heading
+		slug
+	}
+}

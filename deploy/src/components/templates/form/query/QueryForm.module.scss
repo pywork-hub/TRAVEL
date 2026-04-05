@@ -1,0 +1,232 @@
+.form {
+	@apply flex bg-white;
+	color: #191919;
+
+	&.bar {
+		@apply rounded-full;
+
+		.cols {
+			@apply pl-14;
+			min-height: 65px;
+		}
+
+		.col + .col .field,
+		.col + .col .select {
+			@apply border-l;
+			border-left-color: #dedede;
+		}
+
+		.submit {
+			min-width: 200px;
+			max-width: 200px;
+		}
+
+		.search {
+			@apply bottom-0;
+		}
+
+		.date {
+			@apply bottom-0 left-0 right-0 mx-auto;
+			transform: translateY(calc(100% + 10px));
+		}
+	}
+
+	&.card {
+		@apply flex-col gap-4;
+
+		.cols {
+			@apply flex-col gap-4;
+		}
+
+		.field,
+		.submit,
+		.toggle {
+			border-radius: 10px;
+		}
+
+		.field,
+		.toggle {
+			@apply h-14 border;
+			border-color: #dedddd;
+		}
+
+		.list {
+			@apply mt-1;
+			border-top-left-radius: 10px;
+			border-top-right-radius: 10px;
+		}
+
+		.submit {
+			height: 50px;
+		}
+
+		.search {
+			@apply -bottom-0.5;
+			border-top-left-radius: 10px;
+			border-top-right-radius: 10px;
+		}
+
+		.date {
+			@apply h-fit top-0 left-0;
+			transform: translateX(calc(-100% - 10px));
+		}
+	}
+}
+.cols {
+	@apply relative w-full flex;
+}
+.col {
+	@apply relative w-full;
+}
+.field {
+	@apply w-full h-full flex items-center gap-4 px-4;
+
+	> svg {
+		@apply w-6 h-6 stroke-blue;
+	}
+}
+.select > div {
+	@apply h-full;
+}
+.toggle {
+	@apply h-full;
+
+	> div {
+		@apply w-full h-full flex items-center gap-4 px-4;
+
+		> svg {
+			@apply w-6 h-6 stroke-blue;
+		}
+	}
+}
+.list {
+	@apply border;
+	border-bottom-left-radius: 10px;
+	border-bottom-right-radius: 10px;
+}
+.input {
+	@apply h-full py-3;
+
+	&::placeholder {
+		color: inherit;
+	}
+}
+.submit {
+	@apply btn-blue gap-3;
+	border-radius: inherit;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.search {
+	@apply animate-fade w-full absolute z-1 translate-y-full shadow-md border-t bg-white;
+	font-size: 15px;
+	border-bottom-left-radius: 10px;
+	border-bottom-right-radius: 10px;
+	border-top-color: #e6e6e6;
+}
+.box {
+	@apply py-5 px-5 flex items-center justify-center;
+}
+.directions {
+	@apply w-full flex flex-col;
+}
+.direction + .direction > .button {
+	@apply border-t;
+	border-top-color: #e6e6e6;
+}
+.button {
+	@apply w-full py-3 px-6 font-medium flex items-center gap-2.5 transition-colors text-left;
+
+	&:hover {
+		@apply bg-blue/10;
+	}
+
+	> svg {
+		@apply min-w-5 max-w-5 min-h-5 max-h-5 stroke-blue;
+	}
+
+	> span {
+		@apply text-ellipsis;
+	}
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+.date {
+	@apply bottom-0 left-0 right-0 mx-auto;
+	transform: translateY(calc(100% + 10px));
+}
+.label {
+	@apply py-2.5 px-6 text-center font-medium bg-blue text-white;
+}
+
+@media (max-width: 1300px) {
+	.form.card .date {
+		@apply left-0 top-auto right-auto;
+		transform: translateY(calc(100% - 60px));
+	}
+}
+
+@media (max-width: 1200px) {
+	.form.bar {
+		font-size: 15px;
+
+		.cols {
+			@apply pl-4;
+			min-height: 60px;
+		}
+
+		.submit {
+			min-width: 160px;
+			max-width: 160px;
+		}
+	}
+}
+
+@media (max-width: 900px) {
+	.form.bar {
+		@apply flex-col;
+		border-radius: 8px;
+
+		.cols {
+			@apply flex-col pl-0;
+			min-height: auto;
+		}
+
+		.col,
+		.submit {
+			height: 50px;
+		}
+
+		.col + .col .field,
+		.col + .col .select {
+			@apply border-none;
+		}
+
+		.submit {
+			@apply min-w-full max-w-full;
+			border-top-left-radius: 0;
+			border-top-right-radius: 0;
+		}
+	}
+}
+
+@media (max-width: 600px) {
+	.form.card .date {
+		left: -24px !important;
+		right: -24px !important;
+		max-width: calc(100% + 48px) !important;
+	}
+	.form,
+	.search {
+		font-size: 14px;
+	}
+	.button {
+		@apply px-5;
+	}
+}

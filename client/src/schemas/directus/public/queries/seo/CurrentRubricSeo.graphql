@@ -1,0 +1,9 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query CurrentRubricSeo($slug: String!) {
+	rubrics(filter: { slug: { _eq: $slug } }) {
+		seo {
+			...Seo
+		}
+	}
+}

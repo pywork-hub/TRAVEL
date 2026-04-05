@@ -1,0 +1,9 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query BlogPageSeo {
+	blog_page {
+		seo {
+			...Seo
+		}
+	}
+}

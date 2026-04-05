@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+
+* {
+	scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+ul,
+li {
+	@apply list-none;
+}
+
+li {
+	@apply flex;
+}
+
+textarea,
+textarea:focus,
+input,
+input:focus {
+	outline: none;
+}
+
+body {
+	@apply min-h-screen font-montserrat flex flex-col text-black leading-md;
+	font-size: 16px;
+}
+
+main {
+	flex: 1;
+}

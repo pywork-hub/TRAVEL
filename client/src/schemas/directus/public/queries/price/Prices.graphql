@@ -1,0 +1,9 @@
+query Prices($year: GraphQLStringOrFloat!, $month: GraphQLStringOrFloat!) {
+	prices(
+		filter: { year: { _eq: $year }, month: { _eq: $month } }
+		sort: "price"
+		limit: 1
+	) {
+		id
+	}
+}

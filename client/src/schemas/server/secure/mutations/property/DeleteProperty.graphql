@@ -1,0 +1,3 @@
+mutation DeleteProperty($propertyId: Int!) {
+	deleteProperty(propertyId: $propertyId)
+}

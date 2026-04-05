@@ -1,0 +1,56 @@
+fragment EditProperty on EditProperty {
+	id
+	name
+	description
+	arrival
+	departure
+	accept_children
+	accept_animals
+	accept_smoking
+	prepayment
+	cancellation_policy
+	location {
+		id
+		lat
+		lng
+		country
+		city
+		full_address
+	}
+	old_poster {
+		...File
+	}
+	old_banner {
+		...File
+	}
+	old_files {
+		...File
+	}
+	category
+	direction
+	rooms {
+		id
+		name
+		old_files {
+			...File
+		}
+		guests_count
+		rooms_count
+		extra_beds_count
+		area
+		beds {
+			count
+			bed
+		}
+		features
+	}
+	features
+	accordions {
+		heading
+		description
+	}
+	seo {
+		title
+		description
+	}
+}

@@ -1,0 +1,14 @@
+#import "../../../fragments/post/BlogPost.graphql"
+#import "../../../fragments/rubric/Rubric.graphql"
+
+query BlogPage {
+	rubrics {
+		...Rubric
+	}
+	posts(limit: 10, sort: "created_at") {
+		...BlogPost
+	}
+	allPosts: posts {
+		id
+	}
+}

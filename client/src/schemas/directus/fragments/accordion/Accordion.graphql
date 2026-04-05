@@ -1,0 +1,4 @@
+fragment Accordion on accordions {
+	heading
+	description
+}

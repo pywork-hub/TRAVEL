@@ -1,0 +1,11 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query HomePageSeo($subdomain: String!, $now: String!) {
+	websites(filter: { subdomain: { _eq: $subdomain } }) {
+		property(filter: { paid_until: { _gte: $now } }) {
+			seo {
+				...Seo
+			}
+		}
+	}
+}

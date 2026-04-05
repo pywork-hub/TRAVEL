@@ -1,0 +1,29 @@
+.heading {
+	@apply font-semibold mb-3;
+	font-size: 20px;
+}
+.catalog {
+	@apply w-full;
+}
+.reviews {
+	@apply flex flex-col gap-4;
+}
+.review {
+	@apply border;
+}
+.more {
+	@apply btn-blue w-fit px-10 mt-6 mx-auto font-medium rounded-full gap-2.5;
+	min-width: 350px;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+

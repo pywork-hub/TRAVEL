@@ -1,0 +1,18 @@
+#import "../../../fragments/post/BlogPost.graphql"
+#import "../../../fragments/rubric/Rubric.graphql"
+
+query CurrentRubric($slug: String!) {
+	rubrics {
+		...Rubric
+	}
+	rubric: rubrics(filter: { slug: { _eq: $slug } }) {
+		name
+		slug
+		posts(limit: 8, sort: "created_at") {
+			...BlogPost
+		}
+		allPosts: posts {
+			id
+		}
+	}
+}

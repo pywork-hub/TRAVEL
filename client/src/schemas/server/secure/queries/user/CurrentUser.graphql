@@ -1,0 +1,13 @@
+query CurrentUser {
+	currentUser {
+		first_name
+		last_name
+		email
+		phone
+		favorites
+		avatar {
+			filename_disk
+			description
+		}
+	}
+}

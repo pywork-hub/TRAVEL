@@ -1,0 +1,18 @@
+#import "../image/Image.graphql"
+
+fragment BlogPost on posts {
+	short_name
+	slug
+	excerpt
+	duration
+	rubric_id {
+		name
+		slug
+	}
+	poster {
+		...Image
+	}
+	banner {
+		...Image
+	}
+}

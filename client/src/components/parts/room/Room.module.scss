@@ -1,0 +1,221 @@
+.room {
+	@apply relative w-full flex border;
+	border-color: #dedddd;
+	border-radius: 20px;
+}
+.thumbnail {
+	@apply relative aspect-square;
+	min-width: 400px;
+	max-width: 400px;
+	border-radius: inherit;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.badge {
+	@apply whitespace-nowrap absolute top-5 right-5 z-1 flex items-center gap-2.5 py-1.5 px-6 font-medium rounded-full border text-white;
+	font-size: 14px;
+	backdrop-filter: blur(8px);
+	border-color: rgba(184, 184, 184, 0.2);
+	background-color: rgba(89, 89, 89, 0.3);
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.box {
+	@apply w-full p-7 flex flex-col justify-between overflow-hidden;
+}
+.details {
+	@apply pb-6;
+}
+.name {
+	@apply font-semibold mb-3;
+	font-size: 18px;
+}
+.guests {
+	@apply flex items-center gap-2 mb-3;
+	font-size: 14px;
+
+	> svg {
+		@apply w-5 h-5 stroke-blue;
+	}
+}
+.terms {
+	@apply flex items-center gap-1.5 mb-2;
+}
+.term {
+	@apply font-medium;
+
+	& + .term {
+		@apply relative pl-3;
+
+		&::before {
+			@apply absolute top-0 bottom-0 left-0;
+			content: '|';
+			color: #e5e5e5;
+		}
+	}
+}
+.beds {
+	@apply flex items-center gap-2 mb-8;
+
+	> span {
+		@apply font-medium;
+		color: #454545;
+	}
+}
+.types {
+	@apply text-ellipsis;
+}
+.features {
+	@apply flex flex-wrap gap-5;
+}
+.feature {
+	@apply flex items-center gap-2.5 font-medium;
+	color: #454545;
+}
+.icon {
+	@apply flex;
+
+	> svg {
+		@apply w-5 h-5 stroke-blue;
+		stroke-width: 2px;
+	}
+}
+.more {
+	@apply flex items-center gap-2.5 font-semibold text-blue mt-7;
+	font-size: 15px;
+
+	> svg {
+		@apply w-6 h-6;
+		stroke-width: 1.5px;
+	}
+}
+.foot {
+	@apply flex items-center justify-between flex-wrap gap-y-4 gap-x-10 pt-5 border-t;
+	border-top-color: #dedddd;
+}
+.price {
+	@apply flex items-center gap-2 font-medium;
+
+	> svg {
+		@apply w-6 h-6 stroke-blue;
+	}
+}
+.amount {
+	@apply font-semibold;
+	font-size: 24px;
+}
+.buttons {
+	@apply flex gap-2;
+}
+.button {
+	@apply btn-blue px-8 gap-2.5 font-medium rounded-full;
+	height: 50px;
+	font-size: 15px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.date {
+	@apply bottom-0 right-0 translate-y-1/3;
+}
+
+@media (max-width: 1000px) {
+	.room {
+		@apply flex-col;
+	}
+	.thumbnail {
+		@apply min-w-full max-w-full aspect-video;
+	}
+	.box {
+		font-size: 15px;
+	}
+	.name {
+		font-size: 17px;
+	}
+	.amount {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 600px) {
+	.room {
+		@apply flex-col;
+	}
+	.thumbnail {
+		height: 300px;
+	}
+	.box {
+		@apply p-6;
+	}
+	.foot {
+		@apply flex-col items-stretch;
+	}
+	.buttons {
+		@apply flex-col;
+	}
+	.name {
+		@apply mb-2;
+	}
+	.beds {
+		@apply mb-4;
+	}
+	.details {
+		@apply pb-4;
+	}
+	.more {
+		@apply mt-3.5;
+	}
+	.feature:nth-child(4),
+	.feature:nth-child(5),
+	.feature:nth-child(6) {
+		@apply hidden;
+	}
+	.button {
+		@apply h-12;
+	}
+	.terms {
+		@apply flex-wrap mb-2.5 gap-y-3;
+	}
+	.term {
+		width: calc(50% - 3px);
+
+		&:first-child {
+			@apply relative pl-5;
+
+			&::before {
+				@apply absolute top-0 bottom-0 left-0;
+				content: '✓ ';
+			}
+		}
+
+		+ .term {
+			@apply pl-5;
+			&::before {
+				@apply text-black;
+				content: '✓ ';
+			}
+		}
+
+		&::before {
+			@apply text-black;
+		}
+	}
+	.types {
+		@apply whitespace-normal leading-lg;
+	}
+	.beds {
+		@apply flex-col items-start gap-1;
+	}
+}
+
+@media (max-width: 400px) {
+	.thumbnail {
+		height: 250px;
+	}
+}

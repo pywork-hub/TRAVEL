@@ -1,0 +1,41 @@
+#import "../image/Image.graphql"
+#import "../date/Date.graphql"
+
+fragment Request on requests {
+	id
+	comment
+	guests_count
+	entry_date_func {
+		day
+		month
+	}
+	exit_date_func {
+		day
+		month
+	}
+	created_at_func {
+		...Date
+	}
+	website
+	phone
+	name
+	user {
+		first_name
+		last_name
+		phone
+	}
+	room {
+		name
+		files(limit: 1) {
+			directus_files_id {
+				...Image
+			}
+		}
+		property_id {
+			name
+			category {
+				name_singular
+			}
+		}
+	}
+}

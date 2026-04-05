@@ -1,0 +1,17 @@
+#import "../../../fragments/request/Request.graphql"
+
+query AccountRequests($userPhone: String!, $status: String!, $offset: Int!) {
+	requests(
+		filter: { phone: { _eq: $userPhone }, status: { _eq: $status } }
+		sort: "created_at"
+		limit: 10
+		offset: $offset
+	) {
+		...Request
+	}
+	allRequests: requests(
+		filter: { phone: { _eq: $userPhone }, status: { _eq: $status } }
+	) {
+		id
+	}
+}

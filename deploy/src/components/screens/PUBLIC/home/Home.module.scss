@@ -1,0 +1,13 @@
+.section {
+	@apply py-8;
+
+	& + .section {
+		@apply pt-0;
+	}
+}
+
+@media (max-width: 600px) {
+	.section {
+		@apply pt-6;
+	}
+}

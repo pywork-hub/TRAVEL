@@ -1,0 +1,29 @@
+.section {
+	@apply min-h-screen flex items-center py-16;
+}
+.wrapper {
+	@apply w-full h-full flex flex-col items-center justify-center text-center;
+}
+.heading {
+	@apply uppercase font-montserrat mb-4 font-black leading-md;
+	font-size: 25px;
+}
+.description {
+	@apply mb-6 leading-lg;
+}
+
+@media (max-width: 1400px) {
+	.section {
+		@apply py-16;
+	}
+}
+
+@media (max-width: 400px) {
+	.section {
+		@apply py-14;
+	}
+	.heading {
+		@apply mb-2.5;
+		font-size: 22px;
+	}
+}

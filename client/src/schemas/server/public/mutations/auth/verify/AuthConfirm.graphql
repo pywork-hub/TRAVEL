@@ -1,0 +1,7 @@
+mutation AuthConfirm(
+	$mailer: MailerConfirmInput!
+	$twilio: TwilioConfirmInput!
+) {
+	mailerConfirm(input: $mailer)
+	twilioConfirm(input: $twilio)
+}

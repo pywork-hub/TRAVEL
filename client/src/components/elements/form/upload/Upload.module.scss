@@ -1,0 +1,31 @@
+.media {
+	@apply relative;
+
+	&:hover .overlay {
+		@apply opacity-100;
+	}
+}
+.delete {
+	@apply absolute top-4 right-4 z-2 gap-2.5 font-medium flex items-center justify-center rounded-full text-white;
+	min-width: 50px;
+	max-width: 50px;
+	min-height: 50px;
+	max-height: 50px;
+	background-color: red;
+
+	&:hover {
+		background-color: #ff3636;
+	}
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.overlay {
+	@apply w-full h-full absolute top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center cursor-pointer bg-black/40 text-white opacity-0 transition-opacity;
+	border-radius: inherit;
+
+	> svg {
+		@apply w-9 h-9;
+	}
+}

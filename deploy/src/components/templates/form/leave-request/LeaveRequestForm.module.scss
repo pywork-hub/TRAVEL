@@ -1,0 +1,99 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.box {
+	@apply w-full max-h-full p-10 bg-white overflow-auto;
+	max-width: 700px;
+	border-radius: 10px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-5;
+}
+.close {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.form {
+	@apply flex flex-wrap gap-5;
+	font-size: 15px;
+}
+.toggle,
+.textarea,
+.button,
+.input {
+	@apply px-7;
+}
+.toggle,
+.textarea,
+.input {
+	@apply border;
+	border-radius: 5px;
+	border-color: #dedddd;
+}
+.toggle,
+.input {
+	@apply h-14;
+}
+.list {
+	@apply border-b border-l border-r shadow-sm;
+	border-bottom-left-radius: 5px;
+	border-bottom-right-radius: 5px;
+	border-color: #dedddd;
+}
+.button {
+	@apply py-3 transition-colors;
+
+	&:hover {
+		@apply bg-blue/10;
+	}
+}
+.textarea {
+	@apply py-4;
+	min-height: 250px;
+}
+.submit {
+	@apply btn-blue w-fit mx-auto font-medium rounded-full;
+	min-width: 260px;
+	height: 50px;
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}
+
+@media (max-width: 600px) {
+	.head {
+		@apply mb-4;
+	}
+	.heading {
+		font-size: 18px;
+	}
+	.box {
+		@apply py-6 px-8;
+	}
+	.form {
+		font-size: 14px;
+	}
+	.comment {
+		@apply py-3 px-4;
+		font-size: 14px;
+	}
+	.submit {
+		min-width: 210px;
+		font-size: 15px;
+	}
+}

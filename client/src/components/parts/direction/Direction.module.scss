@@ -1,0 +1,70 @@
+.direction {
+	@apply w-full flex;
+}
+.link {
+	@apply relative w-full flex items-end;
+	border-radius: 20px;
+
+	> img {
+		@apply image-like-bg -z-1;
+		border-radius: inherit;
+	}
+}
+.box {
+	@apply pt-24 px-8 pb-8 font-medium text-white;
+	border-radius: inherit;
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000);
+}
+.heading {
+	font-size: 32px;
+}
+.excerpt {
+	@apply leading-lg mb-10;
+}
+.count {
+	@apply h-12 flex items-center justify-center gap-2.5 border rounded-full;
+	border-color: #5e5e5e;
+	background-color: rgba(89, 89, 89, 0.3);
+
+	> svg {
+		@apply min-w-7 max-w-7;
+		stroke-width: 1.5px;
+	}
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.excerpt {
+		@apply mb-6;
+	}
+	.excerpt,
+	.count {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.box {
+		@apply pt-16 px-6 pb-6;
+	}
+	.heading {
+		font-size: 26px;
+	}
+}
+
+@media (max-width: 800px) {
+	.box {
+		@apply pt-8;
+	}
+	.heading {
+		font-size: 24px;
+	}
+	.excerpt {
+		@apply mb-4;
+	}
+}

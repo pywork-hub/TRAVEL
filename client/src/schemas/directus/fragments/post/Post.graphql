@@ -1,0 +1,11 @@
+#import "../image/Image.graphql"
+
+fragment Post on posts {
+	short_name
+	slug
+	excerpt
+	duration
+	poster {
+		...Image
+	}
+}

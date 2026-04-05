@@ -1,0 +1,123 @@
+.property {
+	@apply w-full flex;
+}
+.link {
+	@apply relative w-full flex items-end;
+	border-radius: 20px;
+
+	> img {
+		@apply image-like-bg -z-1;
+		border-radius: inherit;
+	}
+}
+.badges {
+	@apply w-full absolute top-0 right-0 flex flex-col items-end gap-1.5 p-8;
+}
+.badge {
+	@apply max-w-full flex items-center gap-2.5 py-1 px-3 font-semibold border border-solid rounded-full text-white;
+	font-size: 14px;
+	border-color: #ffffff;
+	background-color: rgba(89, 89, 89, 0.3);
+
+	> svg {
+		@apply min-w-5 max-w-5 min-h-5 max-h-5;
+	}
+
+	> p {
+		@apply text-ellipsis;
+	}
+}
+.box {
+	@apply w-full h-full p-8 flex items-end justify-between gap-5 font-medium leading-lg text-white;
+	border-radius: inherit;
+	background-image: linear-gradient(
+		to bottom,
+		rgba(29, 23, 19, 0) 25%,
+		#000 91%
+	);
+}
+.info {
+	@apply overflow-hidden;
+}
+.location,
+.name {
+	font-size: 18px;
+}
+.location,
+.price {
+	@apply flex items-center;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6;
+	}
+}
+.location {
+	@apply gap-2.5 mb-1;
+
+	> p {
+		@apply text-ellipsis;
+	}
+}
+.name {
+	@apply font-semibold mb-1.5;
+}
+.price {
+	@apply gap-2;
+}
+.amount {
+	@apply font-semibold;
+	font-size: 24px;
+}
+.rating {
+	@apply border-white;
+
+	> span {
+		@apply bg-white;
+	}
+}
+
+@media (max-width: 1500px) {
+	.name,
+	.location {
+		font-size: 17px;
+	}
+	.amount {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.badges {
+		@apply p-6;
+	}
+	.box {
+		@apply px-6 pb-6;
+	}
+}
+
+@media (max-width: 800px) {
+	.name,
+	.location {
+		font-size: 16px;
+
+		> svg {
+			@apply min-w-5 max-w-5 min-h-5 max-h-5;
+		}
+	}
+	.amount {
+		font-size: 20px;
+	}
+	.badge {
+		font-size: 13px;
+	}
+	.price {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 800px) {
+	.name,
+	.location {
+		font-size: 15px;
+	}
+}

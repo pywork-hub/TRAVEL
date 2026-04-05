@@ -1,0 +1,42 @@
+.report {
+	@apply p-8 border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.label {
+	@apply font-semibold mb-3;
+	font-size: 18px;
+}
+.description {
+	@apply mb-5;
+}
+.button {
+	@apply btn-blue w-full px-10 font-medium rounded-full;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+
+@media (max-width: 1500px) {
+	.report {
+		@apply w-full;
+	}
+}
+
+@media (max-width: 600px) {
+	.report {
+		@apply p-6;
+	}
+	.label {
+		font-size: 17px;
+	}
+	.description {
+		font-size: 15px;
+	}
+	.button {
+		@apply h-12 px-8;
+		font-size: 15px;
+	}
+}

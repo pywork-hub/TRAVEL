@@ -1,0 +1,127 @@
+.footer {
+	@apply border-t;
+	border-top-color: #e6e6e6;
+}
+.wrapper {
+	@apply pt-7 pb-12 justify-between;
+}
+.logo > svg {
+	width: 180px;
+}
+.bottom {
+	@apply justify-between pb-10;
+}
+.wrapper,
+.box,
+.bottom {
+	@apply flex items-start gap-36;
+}
+.description,
+.work,
+.copyright,
+.policies {
+	font-size: 15px;
+}
+.description {
+	@apply pt-4 pb-2;
+	max-width: 170px;
+}
+.phone {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.menu {
+	@apply flex flex-col items-start gap-2;
+}
+.buttons {
+	@apply flex flex-col gap-5;
+}
+.button {
+	@apply px-11 rounded-full;
+	height: 50px;
+
+	&.account {
+		@apply flex items-center justify-center border border-blue;
+	}
+
+	&.add {
+		@apply btn-blue;
+	}
+}
+.policies {
+	@apply flex items-center gap-5;
+}
+.description,
+.work,
+.button,
+.copyright,
+.menu,
+.policies {
+	@apply font-medium;
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		font-size: 15px;
+	}
+	.description,
+	.work,
+	.copyright,
+	.policies {
+		font-size: 14px;
+	}
+	.phone {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.wrapper,
+	.box,
+	.bottom {
+		gap: 70px;
+	}
+}
+
+@media (max-width: 800px) {
+	.wrapper {
+		font-size: 14px;
+	}
+	.bottom {
+		@apply flex-col items-center gap-2.5 pb-5;
+	}
+}
+
+@media (max-width: 700px) {
+	.wrapper {
+		@apply flex-col items-stretch pb-6;
+	}
+	.wrapper,
+	.box {
+		@apply gap-6;
+	}
+	.buttons {
+		@apply gap-3;
+	}
+	.logo > svg {
+		width: 160px;
+	}
+	.box {
+		@apply justify-between;
+	}
+}
+
+@media (max-width: 700px) {
+	.policies {
+		@apply flex-col gap-1.5;
+	}
+}
+
+@media (max-width: 400px) {
+	.wrapper {
+		@apply gap-4;
+	}
+	.box {
+		@apply flex-col;
+	}
+}

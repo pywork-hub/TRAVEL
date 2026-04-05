@@ -1,0 +1,156 @@
+.wrapper {
+	@apply w-full flex flex-col;
+}
+.toggle,
+.box {
+	@apply border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.select {
+	@apply mb-4;
+	border-radius: 20px;
+}
+.toggle,
+.button {
+	@apply h-14 px-7 font-medium;
+	color: #454545;
+}
+.list {
+	@apply border-b border-l border-r shadow-sm;
+	max-height: 320px;
+	border-bottom-left-radius: 20px;
+	border-bottom-right-radius: 20px;
+	border-color: #dedddd;
+}
+.button {
+	@apply py-3 transition-colors;
+
+	&:hover {
+		@apply bg-blue/10;
+	}
+}
+.box {
+	@apply pt-9 pb-8 px-10;
+}
+.head {
+	@apply flex items-center gap-5 mb-6;
+}
+.avatar {
+	@apply relative border rounded-full;
+	min-width: 100px;
+	max-width: 100px;
+	min-height: 100px;
+	max-height: 100px;
+	border-color: #d9d9d9;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.number,
+.location {
+	@apply font-medium;
+	color: #b8b8b8;
+}
+.heading {
+	@apply my-2 font-semibold text-blue;
+}
+.terms {
+	@apply flex justify-center gap-8 mb-8;
+}
+.term {
+	@apply flex flex-col items-center;
+}
+.count {
+	@apply font-medium;
+	font-size: 17px;
+}
+.label {
+	@apply font-medium;
+	font-size: 15px;
+	color: #b8b8b8;
+}
+.buttons {
+	@apply flex items-center gap-3.5;
+}
+.edit,
+.delete {
+	@apply font-medium rounded-full;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.edit {
+	@apply w-full btn-blue gap-2.5;
+	height: 50px;
+}
+.delete {
+	@apply rounded-full flex items-center justify-center text-white;
+	min-width: 50px;
+	max-width: 50px;
+	min-height: 50px;
+	max-height: 50px;
+	background-color: red;
+
+	&:hover {
+		background-color: #ff3636;
+	}
+}
+.loader {
+	@apply min-w-6 max-w-6 min-h-6 max-h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #000;
+}
+
+@media (max-width: 1300px) {
+	.wrapper {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 600px) {
+	.wrapper {
+		font-size: 14px;
+	}
+	.count {
+		font-size: 16px;
+	}
+	.head {
+		@apply flex-col mb-4;
+	}
+	.heading {
+		font-size: 17px;
+	}
+	.terms {
+		@apply mb-5;
+	}
+	.box {
+		@apply px-5;
+	}
+	.info {
+		@apply text-center;
+	}
+	.buttons {
+		@apply justify-center gap-2.5;
+	}
+	.edit {
+		min-width: 50px;
+		max-width: 50px;
+		min-height: 50px;
+		max-height: 50px;
+
+		> span {
+			@apply hidden;
+		}
+	}
+}

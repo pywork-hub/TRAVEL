@@ -1,0 +1,10 @@
+#import "../image/Image.graphql"
+
+fragment View on views {
+	website
+	viewed_at_func {
+		day
+		month
+		year
+	}
+}

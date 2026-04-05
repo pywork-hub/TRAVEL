@@ -1,0 +1,4 @@
+fragment Seo on seo {
+	title
+	description
+}

@@ -1,0 +1,6 @@
+mutation ApplyPromocode($input: ApplyPromocodeInput!) {
+	applyPromocode(input: $input) {
+		isFixed
+		value
+	}
+}

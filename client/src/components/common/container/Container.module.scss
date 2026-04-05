@@ -1,0 +1,38 @@
+.container {
+	@apply w-full mx-auto;
+
+	&.full,
+	&.lg,
+	&.md {
+		padding-left: 60px;
+		padding-right: 60px;
+	}
+
+	&.lg {
+		max-width: 1700px;
+	}
+
+	&.md {
+		max-width: 1600px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.container {
+		&.full,
+		&.lg,
+		&.md {
+			@apply px-8;
+		}
+	}
+}
+
+@media (max-width: 600px) {
+	.container {
+		&.full,
+		&.lg,
+		&.md {
+			@apply px-5;
+		}
+	}
+}

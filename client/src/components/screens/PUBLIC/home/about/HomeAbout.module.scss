@@ -1,0 +1,149 @@
+.wrapper {
+	@apply flex items-center gap-20;
+}
+.card {
+	@apply w-full p-14 px-28 text-center bg-blue;
+	min-width: 720px;
+	max-width: 720px;
+	border-radius: 30px;
+}
+.logo > svg {
+	width: 110px;
+}
+.slogan,
+.button {
+	@apply w-full h-14 px-12 font-medium rounded-full bg-white;
+	font-size: 20px;
+	color: #191919;
+}
+.button {
+	@apply flex items-center justify-center;
+}
+.slogan {
+	@apply flex items-center justify-center gap-2.5;
+}
+.text {
+	@apply py-10 leading-lg font-medium text-white;
+	font-size: 20px;
+}
+.about {
+	@apply w-full;
+}
+.heading {
+	@apply font-semibold leading-md mb-5;
+	font-size: 36px;
+}
+.description {
+	@apply leading-lg;
+	font-size: 18px;
+}
+
+@media (max-width: 1500px) {
+	.wrapper {
+		@apply gap-16;
+	}
+	.heading {
+		font-size: 30px;
+	}
+	.slogan,
+	.button,
+	.text {
+		font-size: 18px;
+	}
+	.card {
+		@apply py-12 px-20;
+		min-width: 650px;
+		max-width: 650px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.wrapper {
+		@apply gap-12;
+	}
+	.card {
+		@apply p-12;
+		min-width: 550px;
+		max-width: 550px;
+	}
+	.heading {
+		@apply mb-0.5;
+		font-size: 25px;
+	}
+	.slogan,
+	.button,
+	.text,
+	.description {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.wrapper {
+		@apply gap-10;
+	}
+	.card {
+		@apply p-10;
+		min-width: 500px;
+		max-width: 500px;
+	}
+	.heading {
+		font-size: 23px;
+	}
+	.slogan,
+	.button,
+	.text {
+		font-size: 16px;
+	}
+	.description {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.wrapper {
+		@apply flex-col gap-6;
+	}
+	.card {
+		@apply min-w-full max-w-full;
+	}
+	.slogan,
+	.button {
+		height: 52px;
+	}
+	.text {
+		@apply py-6;
+	}
+}
+
+@media (max-width: 800px) {
+	.card {
+		@apply p-8;
+	}
+	.heading {
+		font-size: 22px;
+	}
+	.slogan,
+	.button,
+	.text {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 500px) {
+	.slogan {
+		@apply h-auto flex-col-reverse py-4;
+	}
+	.card,
+	.slogan,
+	.button {
+		border-radius: 15px;
+	}
+}
+
+@media (max-width: 400px) {
+	.heading {
+		@apply leading-md;
+		font-size: 20px;
+	}
+}

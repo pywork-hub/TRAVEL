@@ -1,0 +1,11 @@
+#import "../../../fragments/request/Request.graphql"
+
+query Requests($propertyId: GraphQLStringOrFloat!, $offset: Int!) {
+	requests(
+		filter: { property: { id: { _eq: $propertyId } } }
+		limit: 10
+		offset: $offset
+	) {
+		...Request
+	}
+}

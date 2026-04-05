@@ -1,0 +1,66 @@
+.sidebar {
+	@apply sticky top-0 -mt-10 pt-10;
+	min-width: 450px;
+	max-width: 450px;
+}
+.box {
+	@apply w-full border p-8;
+	border-radius: 20px;
+	border-color: #dedddd;
+
+	+ .box {
+		@apply mt-8;
+	}
+}
+.heading {
+	@apply flex items-center gap-2.5 font-semibold mb-2;
+	font-size: 20px;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.sections {
+	@apply flex flex-col;
+}
+.section {
+	@apply py-2.5 font-medium text-ellipsis transition-colors;
+	font-size: 18px;
+
+	&:hover {
+		@apply text-blue;
+	}
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		@apply mb-1;
+		font-size: 18px;
+	}
+	.section {
+		@apply py-2;
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.sidebar {
+		@apply static min-w-full max-w-full;
+	}
+	.box {
+		@apply p-6;
+	}
+}
+
+@media (max-width: 600px) {
+	.sidebar {
+		@apply pt-7;
+	}
+	.heading {
+		font-size: 16px;
+	}
+	.section {
+		@apply py-2 whitespace-normal;
+		font-size: 15px;
+	}
+}

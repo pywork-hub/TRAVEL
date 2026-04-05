@@ -1,0 +1,5 @@
+mutation EditProperty($input: EditPropertyInput!) {
+	editProperty(input: $input) {
+		...EditProperty
+	}
+}

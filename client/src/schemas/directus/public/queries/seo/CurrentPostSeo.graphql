@@ -1,0 +1,9 @@
+#import "../../../fragments/seo/Seo.graphql"
+
+query CurrentPostSeo($slug: String!) {
+	posts(filter: { slug: { _eq: $slug } }) {
+		seo {
+			...Seo
+		}
+	}
+}

@@ -1,0 +1,17 @@
+.button:hover {
+	@apply text-blue;
+}
+.button:hover .radio,
+.radio.selected {
+	@apply bg-blue border-blue;
+}
+.radio {
+	@apply flex items-center justify-center rounded-full transition-colors;
+
+	> svg {
+		@apply stroke-white;
+	}
+}
+.label {
+	@apply text-ellipsis transition-colors;
+}

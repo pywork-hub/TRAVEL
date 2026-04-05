@@ -1,0 +1,17 @@
+.box {
+	@apply p-10 border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+
+@media (max-width: 1500px) {
+	.box {
+		@apply p-8;
+	}
+}
+
+@media (max-width: 600px) {
+	.box {
+		@apply p-6;
+	}
+}

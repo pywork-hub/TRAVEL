@@ -1,0 +1,45 @@
+.box {
+	@apply p-10 border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.heading {
+	@apply font-semibold mb-2;
+	font-size: 18px;
+}
+.description {
+	@apply font-medium mb-3.5;
+}
+.map {
+	border-radius: 20px;
+}
+
+@media (max-width: 1500px) {
+	.box {
+		@apply p-8;
+	}
+}
+
+@media (max-width: 1000px) {
+	.heading {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 800px) {
+	.description {
+		font-size: 15px;
+	}
+	.map {
+		height: 300px;
+	}
+}
+
+@media (max-width: 600px) {
+	.box {
+		@apply p-6;
+	}
+	.map {
+		height: 250px;
+	}
+}

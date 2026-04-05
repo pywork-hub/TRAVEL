@@ -1,0 +1,181 @@
+.section {
+	@apply pt-6 pb-10;
+}
+.heading {
+	@apply font-semibold mb-4;
+	font-size: 32px;
+}
+.terms {
+	@apply flex items-center gap-8 mb-7;
+}
+.term {
+	@apply flex items-center gap-2.5 font-medium;
+	color: #b8b8b8;
+
+	> svg {
+		@apply w-6 h-6 stroke-blue;
+	}
+}
+.body {
+	@apply flex items-start gap-10;
+}
+.content {
+	@apply w-full overflow-hidden;
+}
+.media {
+	@apply relative my-10 aspect-video;
+	border-radius: 20px;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+	@apply font-semibold mb-2;
+}
+.h2 {
+	font-size: 20px;
+}
+.h3 {
+	font-size: 18px;
+}
+.h5 {
+	font-size: 14px;
+}
+.h6 {
+	font-size: 12px;
+}
+.text {
+	@apply leading-xl;
+
+	& + .h2,
+	& + .h3,
+	& + .h4,
+	& + .h5,
+	& + .h6 {
+		@apply mt-5;
+	}
+
+	& + .text {
+		@apply mt-2.5;
+	}
+}
+.slider {
+	@apply py-10;
+}
+.slide {
+	min-width: calc(50% - 4px) !important;
+	max-width: calc(50% - 4px) !important;
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 30px;
+	}
+	.terms {
+		@apply mb-5;
+	}
+	.term {
+		font-size: 15px;
+	}
+	.media {
+		@apply my-7;
+	}
+	.slider {
+		@apply py-8;
+	}
+	.h2 {
+		font-size: 18px;
+	}
+	.h3 {
+		font-size: 17px;
+	}
+	.text {
+		@apply leading-xl;
+
+		& + .h2,
+		& + .h3,
+		& + .h4,
+		& + .h5,
+		& + .h6 {
+			@apply mt-4;
+		}
+
+		& + .text {
+			@apply mt-2;
+		}
+	}
+}
+
+@media (max-width: 1300px) {
+	.body {
+		@apply flex-col;
+	}
+	.heading {
+		font-size: 25px;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 22px;
+	}
+	.content {
+		font-size: 15px;
+	}
+	.terms {
+		@apply mb-3;
+	}
+	.term {
+		font-size: 14px;
+
+		> svg {
+			@apply w-5 h-5;
+		}
+	}
+	.media {
+		@apply my-5;
+	}
+	.slider {
+		@apply py-6;
+	}
+	.h2 {
+		font-size: 17px;
+	}
+	.h3 {
+		font-size: 16px;
+	}
+	.text {
+		@apply leading-xl;
+
+		& + .h2,
+		& + .h3,
+		& + .h4,
+		& + .h5,
+		& + .h6 {
+			@apply mt-3.5;
+		}
+	}
+	.media {
+		border-radius: 15px;
+	}
+	.slide {
+		min-width: calc(100%) !important;
+		max-width: calc(100%) !important;
+	}
+}
+
+@media (max-width: 400px) {
+	.heading {
+		@apply mb-3 leading-md;
+		font-size: 20px;
+	}
+	.terms {
+		@apply flex-col items-start gap-3;
+	}
+}

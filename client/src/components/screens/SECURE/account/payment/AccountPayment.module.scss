@@ -1,0 +1,181 @@
+.section {
+	@apply py-14;
+}
+.wrapper {
+	@apply flex items-start gap-6;
+}
+.container {
+	@apply w-full flex items-center justify-center;
+	height: 400px;
+}
+.container .loader {
+	@apply block min-w-10 max-w-10 min-h-10 max-h-10;
+	border-width: 5px;
+	border-color: #e6e6e6;
+	border-left-color: #326bff;
+}
+.dashboard {
+	@apply w-full overflow-hidden;
+}
+.heading {
+	@apply font-semibold mb-4;
+	font-size: 24px;
+}
+.properties {
+	@apply flex flex-wrap gap-4;
+}
+.property {
+	max-width: calc(50% - 8px);
+}
+.empty {
+	@apply flex items-center justify-center text-center font-medium py-32;
+}
+.more {
+	@apply btn-blue w-fit px-10 mt-8 mx-auto font-medium rounded-full gap-2.5;
+	min-width: 250px;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.more,
+.pay {
+	.loader {
+		@apply w-6 h-6;
+		border-width: 3px;
+		border-color: #e6e6e6;
+		border-left-color: #102752;
+	}
+}
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.box {
+	@apply w-full max-h-full p-10 bg-white overflow-auto;
+	max-width: 700px;
+	border-radius: 10px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-5;
+}
+.close {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.promocode {
+	@apply flex items-center gap-4 font-medium;
+}
+.promotion {
+	color: #179c17;
+}
+.remove {
+	@apply underline underline-offset-4;
+	color: #de3030;
+}
+.label {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.payment {
+	@apply mt-5;
+}
+.type {
+	@apply font-medium mb-1;
+}
+.description {
+	@apply leading-xl;
+}
+.total {
+	@apply flex items-center justify-between gap-2.5 mt-4 pt-4 border-t font-medium;
+	font-size: 18px;
+	border-top-color: #e6e6e6;
+}
+.price {
+	@apply flex items-center gap-1.5;
+}
+.new {
+	color: #179c17;
+}
+.old {
+	@apply line-through;
+	font-size: 15px;
+	color: gray;
+}
+.pay {
+	@apply btn-blue w-fit mt-5 mx-auto font-medium rounded-full;
+	min-width: 260px;
+	height: 50px;
+}
+
+@media (max-width: 1500px) {
+	.property {
+		@apply max-w-full;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		@apply flex-col;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 20px;
+	}
+	.box {
+		@apply py-8 px-7;
+	}
+	.label {
+		font-size: 18px;
+	}
+	.total {
+		@apply pt-2.5 mt-2.5;
+		font-size: 16px;
+	}
+	.type,
+	.pay,
+	.promotion,
+	.remove {
+		font-size: 15px;
+	}
+	.description {
+		font-size: 14px;
+	}
+	.pay {
+		min-width: 200px;
+	}
+}
+
+@media (max-width: 600px) {
+	.section {
+		@apply py-10;
+	}
+	.heading {
+		font-size: 18px;
+	}
+	.more {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 500px) {
+	.promocode {
+		@apply flex-col items-start gap-1.5;
+	}
+}

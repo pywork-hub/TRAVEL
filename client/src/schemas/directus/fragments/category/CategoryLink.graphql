@@ -1,0 +1,4 @@
+fragment CategoryLink on categories {
+	name_plural
+	slug
+}

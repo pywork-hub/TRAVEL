@@ -1,0 +1,150 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.auth {
+	@apply w-full max-h-full bg-white overflow-auto;
+	max-width: 600px;
+	padding: 25px 30px 40px;
+	border-radius: 5px;
+}
+.close {
+	@apply flex ml-auto;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.box {
+	@apply pt-4 pb-6;
+}
+.heading {
+	@apply mb-3 font-bold;
+	font-size: 20px;
+}
+.form {
+	@apply flex flex-col gap-4;
+	font-size: 15px;
+}
+.row {
+	@apply flex items-end gap-1;
+}
+.type {
+	@apply btn-blue;
+	min-width: 52px;
+	max-width: 52px;
+
+	> svg {
+		@apply animate-fade w-6 h-6;
+	}
+}
+.password,
+.field,
+.type {
+	border-radius: 4px;
+}
+.input,
+.field {
+	@apply px-5;
+
+	&::placeholder {
+		@apply opacity-100;
+		color: #9ca3af;
+	}
+}
+.password,
+.field,
+.type {
+	@apply h-12;
+}
+.password,
+.field {
+	@apply border;
+	border-color: #c3c3c3;
+}
+.switch {
+	min-width: 46px;
+	max-width: 46px;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.reset {
+	@apply relative font-medium mb-3 text-blue;
+	font-size: 14px;
+
+	&::before {
+		@apply w-0 absolute left-0 -bottom-0.5;
+		content: '';
+		height: 1px;
+		transition: width 0.25s ease-out;
+	}
+
+	&:hover::before {
+		@apply w-full;
+	}
+}
+.remember {
+	@apply gap-2.5;
+}
+.label {
+	@apply font-normal;
+	font-size: 14px;
+}
+.checkbox {
+	width: 18px;
+	height: 18px;
+	border-color: #c3c3c3;
+
+	&:checked,
+	&:hover {
+		@apply border-black;
+	}
+
+	&:checked::after {
+		@apply h-2.5 top-0.5 left-1.5 border-black;
+		width: 5px;
+		border-width: 0 2px 2px 0;
+	}
+}
+.submit {
+	@apply btn-blue h-12 px-8 font-semibold;
+	border-radius: 4px;
+}
+.line {
+	@apply whitespace-nowrap flex items-center gap-7;
+	font-size: 14px;
+
+	&::before,
+	&::after {
+		@apply inline-block w-full;
+		content: '';
+		height: 1px;
+		background-color: rgba(113, 116, 136, 0.1);
+	}
+}
+.change {
+	@apply w-fit h-11 px-6 mt-5 mx-auto flex items-center gap-2.5 border font-semibold transition-colors;
+	font-size: 14px;
+	border-radius: 4px;
+	border-color: rgba(48, 58, 71, 0.15);
+
+	> svg {
+		@apply w-5 h-5;
+	}
+
+	&:hover {
+		@apply border-blue;
+	}
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #102752;
+}

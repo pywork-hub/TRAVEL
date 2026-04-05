@@ -1,0 +1,63 @@
+.section {
+	@apply pt-5;
+}
+.heading {
+	@apply font-semibold mb-5;
+	font-size: 32px;
+}
+.rubrics {
+	@apply flex flex-wrap gap-5;
+}
+.rubric {
+	@apply h-12 border font-medium flex items-center justify-center px-8 rounded-full transition-colors;
+	min-width: 170px;
+	border-color: #e6e6e6;
+
+	&.current {
+		@apply pointer-events-none;
+	}
+
+	&.current,
+	&:not(.current):hover {
+		@apply bg-blue border-blue text-white;
+	}
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 30px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 25px;
+	}
+	.rubrics {
+		@apply gap-4;
+	}
+	.rubric {
+		@apply px-7;
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 22px;
+	}
+	.rubrics {
+		@apply gap-2.5 flex-nowrap overflow-auto;
+	}
+	.rubric {
+		@apply h-11 px-6;
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 400px) {
+	.heading {
+		@apply mb-3 leading-md;
+		font-size: 20px;
+	}
+}

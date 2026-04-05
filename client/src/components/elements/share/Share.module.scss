@@ -1,0 +1,51 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.share {
+	@apply w-full max-h-full bg-white overflow-auto;
+	max-width: 575px;
+	padding: 25px 30px 40px;
+	border-radius: 5px;
+}
+.head {
+	@apply flex items-center justify-between gap-10 mb-5;
+}
+.close {
+	@apply flex;
+
+	> svg {
+		@apply w-6 h-6 transition-colors;
+		stroke: #a9aeb6;
+	}
+
+	&:hover > svg {
+		@apply stroke-black;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 20px;
+}
+.networks {
+	@apply flex flex-wrap gap-2.5;
+}
+.network {
+	@apply transition-transform;
+
+	> svg {
+		@apply w-12 h-12;
+	}
+
+	&:hover {
+		@apply -translate-y-1;
+	}
+}
+
+@media (max-width: 600px) {
+	.heading {
+		font-size: 18px;
+	}
+	.network > svg {
+		@apply w-10 h-10;
+	}
+}

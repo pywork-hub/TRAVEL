@@ -1,0 +1,12 @@
+.field {
+	@apply flex items-center cursor-pointer;
+}
+.input {
+	@apply appearance-none relative p-0 border bg-transparent transition-colors;
+	border-radius: 2px;
+
+	&:checked::after {
+		@apply absolute rotate-45;
+		content: '';
+	}
+}

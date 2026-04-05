@@ -1,0 +1,13 @@
+query EditUser {
+	editUser {
+		first_name
+		last_name
+		whatsapp
+		max
+		telegram
+		website
+		avatar {
+			filename_disk
+		}
+	}
+}

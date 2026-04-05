@@ -1,0 +1,30 @@
+.section {
+	@apply pt-8;
+}
+.related {
+	@apply pt-16;
+}
+.head {
+	@apply mb-5;
+}
+.heading {
+	font-size: 20px;
+}
+
+@media (max-width: 1000px) {
+	.related {
+		@apply pt-14;
+	}
+}
+
+@media (max-width: 600px) {
+	.section {
+		@apply pt-6;
+	}
+	.head {
+		@apply mb-2.5;
+	}
+	.heading {
+		font-size: 18px;
+	}
+}

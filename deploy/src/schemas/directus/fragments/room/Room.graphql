@@ -1,0 +1,33 @@
+#import "../image/Image.graphql"
+
+fragment Room on rooms {
+	id
+	name
+	guests_count
+	rooms_count
+	extra_beds_count
+	area
+	beds {
+		bed {
+			name
+		}
+		count
+	}
+	files(limit: 4) {
+		directus_files_id {
+			...Image
+		}
+	}
+	files_func {
+		count
+	}
+	features {
+		room_features_item_id {
+			icon
+			name
+			group_id {
+				name
+			}
+		}
+	}
+}

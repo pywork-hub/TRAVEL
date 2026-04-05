@@ -1,0 +1,35 @@
+.section {
+	@apply pb-20;
+}
+.heading {
+	@apply font-semibold mb-6;
+	font-size: 32px;
+}
+
+@media (max-width: 1500px) {
+	.heading {
+		font-size: 30px;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 25px;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 400px) {
+	.section {
+		@apply pb-14;
+	}
+	.heading {
+		@apply mb-2 leading-md;
+		font-size: 20px;
+	}
+}

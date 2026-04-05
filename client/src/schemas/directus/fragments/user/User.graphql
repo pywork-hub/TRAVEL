@@ -1,0 +1,16 @@
+#import "../image/Image.graphql"
+
+fragment User on users {
+	first_name
+	phone
+	telegram
+	whatsapp
+	max
+	website
+	avatar {
+		...Image
+	}
+	created_at_func {
+		year
+	}
+}

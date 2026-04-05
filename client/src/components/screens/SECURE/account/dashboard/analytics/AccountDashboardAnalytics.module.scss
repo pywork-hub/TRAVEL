@@ -1,0 +1,91 @@
+.analytics {
+	@apply min-w-fit w-fit flex flex-col;
+	border-radius: 20px;
+}
+.filters {
+	@apply relative min-h-14 flex justify-between border mb-4 rounded-full;
+	border-color: #dedddd;
+}
+.filter {
+	@apply whitespace-nowrap w-full flex items-center justify-center gap-2.5 px-7 font-medium rounded-full transition-colors;
+	font-size: 15px;
+
+	&:hover,
+	&.current {
+		background-color: #dedddd;
+	}
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6;
+		stroke-width: 1.5px;
+	}
+}
+.date {
+	@apply right-0;
+}
+.chart {
+	@apply h-full flex flex-col border p-5;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.head {
+	@apply flex items-center gap-2 font-montserrat mb-4;
+}
+.heading {
+	@apply font-semibold;
+}
+.views {
+	@apply px-4 font-medium rounded-full bg-blue/30 text-blue;
+}
+.card {
+	@apply w-full h-full;
+}
+.content {
+	@apply h-full;
+}
+.container {
+	@apply w-full h-full;
+}
+.tooltip {
+	@apply w-[150px];
+}
+
+@media (max-width: 1600px) {
+	.analytics {
+		@apply w-full;
+	}
+}
+
+@media (max-width: 1300px) {
+	.filter {
+		@apply px-5;
+		font-size: 14px;
+	}
+	.views {
+		font-size: 15px;
+	}
+	.chart {
+		height: 300px;
+	}
+	.card {
+		@apply -ml-5;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 18px;
+	}
+	.filters {
+		@apply flex-wrap;
+		min-height: auto;
+		border-radius: 15px;
+	}
+	.filter {
+		@apply h-12 w-1/2;
+		border-radius: 10px;
+	}
+	.picker {
+		@apply w-full;
+	}
+}

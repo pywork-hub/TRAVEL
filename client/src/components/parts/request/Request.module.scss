@@ -1,0 +1,169 @@
+.request {
+	@apply animate-fade flex-col p-6 border;
+	border-radius: 20px;
+	border-color: #dedddd;
+}
+.details {
+	@apply flex justify-between gap-20;
+}
+.box {
+	@apply flex gap-8;
+}
+.avatar {
+	@apply relative rounded-full;
+	min-width: 160px;
+	max-width: 160px;
+	min-height: 160px;
+	max-height: 160px;
+
+	> img {
+		@apply image-like-bg;
+		border-radius: inherit;
+	}
+}
+.info {
+	@apply flex flex-col gap-2 justify-between overflow-hidden;
+}
+.number,
+.created,
+.property,
+.room {
+	@apply text-ellipsis;
+}
+.number {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.badge {
+	@apply flex items-center gap-2.5 font-medium;
+	font-size: 15px;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+
+	&.website {
+		color: #179c17;
+	}
+
+	&.market {
+		@apply text-blue;
+	}
+}
+.created {
+	@apply font-medium;
+	font-size: 14px;
+}
+.property,
+.room {
+	@apply font-medium;
+	font-size: 15px;
+	color: #b8b8b8;
+}
+.terms {
+	@apply min-w-fit flex flex-col justify-between gap-3.5;
+}
+.term {
+	@apply gap-3 font-medium;
+	font-size: 15px;
+	color: #454545;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6 stroke-blue;
+	}
+}
+.comment {
+	@apply leading-xl mt-5 pt-3 border-t;
+	font-size: 15px;
+	border-top-color: #dedddd;
+}
+.buttons {
+	@apply flex gap-2.5 mt-3.5;
+}
+.button {
+	@apply h-11 px-10 flex items-center justify-center font-medium text-white transition-colors;
+	min-width: 200px;
+	font-size: 15px;
+	border-radius: 10px;
+
+	&.approved {
+		background-color: #179c17;
+
+		&:hover {
+			background-color: #16b016;
+		}
+	}
+
+	&.rejected {
+		background-color: #de3030;
+
+		&:hover {
+			background-color: #fc0a0a;
+		}
+	}
+
+	&.archived {
+		background-color: #f39e00;
+
+		&:hover {
+			background-color: #f1b90f;
+		}
+	}
+}
+.loader {
+	@apply w-5 h-5;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #000;
+}
+
+@media (max-width: 1400px) {
+	.details {
+		@apply flex-col gap-6;
+	}
+	.terms {
+		@apply flex-row flex-wrap gap-y-5;
+	}
+	.term {
+		width: calc(50% - 7px);
+	}
+}
+
+@media (max-width: 800px) {
+	.box {
+		@apply gap-5;
+	}
+	.number {
+		font-size: 17px;
+	}
+	.property,
+	.room,
+	.term {
+		font-size: 14px;
+	}
+	.details {
+		@apply gap-y-4;
+	}
+	.buttons {
+		@apply flex-col;
+	}
+}
+
+@media (max-width: 600px) {
+	.box {
+		@apply flex-col;
+	}
+	.avatar {
+		@apply mx-auto;
+	}
+	.comment,
+	.button {
+		font-size: 14px;
+	}
+	.terms {
+		@apply flex-col;
+	}
+	.term {
+		@apply w-full;
+	}
+}

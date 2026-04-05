@@ -1,0 +1,17 @@
+query FavoriteProperties(
+	$ids: [GraphQLStringOrFloat!]!
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$now: String!
+) {
+	properties(filter: { id: { _in: $ids }, paid_until: { _gte: $now } }) {
+		...Property
+		prices(
+			filter: { year: { _eq: $year }, month: { _eq: $month } }
+			sort: "price"
+			limit: 1
+		) {
+			price
+		}
+	}
+}

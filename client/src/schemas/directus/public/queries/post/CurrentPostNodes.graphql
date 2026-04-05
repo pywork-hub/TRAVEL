@@ -1,0 +1,78 @@
+#import "../../../fragments/slider/Slider.graphql"
+#import "../../../fragments/property/Property.graphql"
+#import "../../../fragments/direction/Direction.graphql"
+#import "../../../fragments/category/Category.graphql"
+#import "../../../fragments/post/BlogPost.graphql"
+#import "../../../fragments/image/Image.graphql"
+
+query CurrentPostNodes(
+	$ids: [ID!]!
+	$year: GraphQLStringOrFloat!
+	$month: GraphQLStringOrFloat!
+	$now: String!
+) {
+	posts_content_nodes(filter: { id: { _in: $ids } }) {
+		id
+		collection
+		item {
+			... on sliders {
+				...Slider
+				directions {
+					directions_id {
+						...Direction
+					}
+				}
+				categories {
+					categories_id {
+						...Category
+						properties(filter: { paid_until: { _gte: $now } }) {
+							...Property
+							prices(
+								filter: { year: { _eq: $year }, month: { _eq: $month } }
+								sort: "price"
+								limit: 1
+							) {
+								price
+							}
+						}
+						allProperties: properties(filter: { paid_until: { _gte: $now } }) {
+							id
+						}
+					}
+				}
+				properties(filter: { properties_id: { paid_until: { _gte: $now } } }) {
+					properties_id {
+						...Property
+						prices(
+							filter: { year: { _eq: $year }, month: { _eq: $month } }
+							sort: "price"
+							limit: 1
+						) {
+							price
+						}
+					}
+				}
+				allProperties: properties(
+					filter: { properties_id: { paid_until: { _gte: $now } } }
+				) {
+					id
+				}
+				posts {
+					posts_id {
+						...BlogPost
+					}
+				}
+				posts_func {
+					count
+				}
+			}
+
+			... on post_image {
+				file {
+					...Image
+				}
+				alt
+			}
+		}
+	}
+}

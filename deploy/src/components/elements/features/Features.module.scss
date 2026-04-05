@@ -1,0 +1,65 @@
+.features {
+	@apply flex flex-col gap-10;
+}
+.heading {
+	@apply font-semibold mb-5;
+	font-size: 20px;
+}
+.feature {
+	@apply flex-col;
+}
+.items {
+	@apply flex flex-wrap gap-6;
+}
+.item {
+	@apply w-full flex items-center gap-2.5 font-medium;
+	max-width: calc(100% / 3 - 16px);
+	color: #454545;
+
+	> span {
+		@apply text-ellipsis;
+	}
+}
+.icon {
+	@apply flex;
+
+	> svg {
+		@apply w-7 h-7 stroke-blue;
+		stroke-width: 1.5px;
+	}
+}
+
+@media (max-width: 800px) {
+	.features {
+		@apply gap-8;
+	}
+	.feature {
+		font-size: 15px;
+	}
+	.heading {
+		@apply mb-4;
+		font-size: 18px;
+	}
+	.items {
+		@apply gap-x-4 gap-y-5;
+	}
+	.item {
+		max-width: calc(50% - 8px);
+	}
+	.icon > svg {
+		@apply w-6 h-6;
+	}
+}
+
+@media (max-width: 600px) {
+	.features {
+		@apply gap-6;
+	}
+	.item {
+		@apply max-w-full;
+
+		> span {
+			@apply whitespace-normal;
+		}
+	}
+}

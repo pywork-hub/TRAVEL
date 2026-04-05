@@ -1,0 +1,129 @@
+.picker {
+	@apply animate-fade w-fit absolute z-2 p-6 bg-white;
+	border-radius: 12px;
+	box-shadow: 0 8px 22px 0 rgba(0, 0, 0, 0.12);
+}
+.months {
+	@apply flex;
+}
+.month {
+	@apply flex flex-col py-2.5 px-4;
+
+	&:first-child .head {
+		grid-template-columns: 1fr auto 1fr;
+	}
+
+	&:last-child .head {
+		grid-template-columns: 1fr auto 1fr;
+	}
+}
+.head {
+	@apply grid items-center gap-3 mb-2;
+	grid-template-columns: 1fr auto 1fr;
+}
+.heading {
+	@apply font-medium;
+}
+.prev,
+.next {
+	@apply w-fit p-1;
+
+	> svg {
+		@apply w-7 h-7;
+		stroke-width: 1.5px;
+	}
+
+	&.foreign {
+		@apply hidden;
+	}
+}
+div.prev,
+div.next {
+	color: gray;
+}
+.next {
+	@apply ml-auto;
+}
+.weekdays {
+	@apply mb-2.5;
+}
+.weeks {
+	@apply flex flex-col gap-2;
+}
+.weekdays,
+.week {
+	@apply flex gap-1;
+}
+.weekday {
+	@apply font-medium;
+	font-size: 12px;
+	color: rgb(140, 140, 140);
+}
+.weekday,
+.day,
+.empty {
+	@apply min-w-9 max-w-9 min-h-9 max-h-9 flex items-center justify-center;
+}
+.day {
+	@apply relative cursor-pointer transition-colors;
+	font-size: 14px;
+	border-radius: 8px;
+
+	&.selected,
+	&:not(.past):hover {
+		@apply bg-blue text-white;
+	}
+
+	&.range {
+		@apply bg-blue/20 text-blue;
+	}
+
+	&.past {
+		@apply cursor-default text-black/20;
+	}
+}
+.nights {
+	@apply whitespace-nowrap hidden min-w-fit absolute -top-1.5 mx-auto py-1.5 px-4 -translate-y-full bg-white text-black;
+	font-size: 14px;
+	border-radius: 8px;
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+	font-size: 14px;
+}
+.day:hover .nights,
+.nights.active {
+	@apply block;
+}
+.confirm {
+	@apply btn-blue px-10 mt-4 ml-auto font-medium rounded-full;
+	height: 50px;
+	font-size: 15px;
+}
+
+@media (max-width: 800px) {
+	.month:nth-child(2) {
+		@apply hidden;
+	}
+	.prev.next.foreign,
+	.next.foreign {
+		@apply block;
+	}
+}
+
+@media (max-width: 400px) {
+	.picker {
+		@apply p-6;
+		left: -10px !important;
+		min-width: calc(100% + 20px);
+		max-width: calc(100% + 20px);
+	}
+	.months {
+		@apply justify-center;
+	}
+	.month {
+		@apply p-0;
+	}
+	.confirm {
+		@apply h-11 px-8;
+		font-size: 14px;
+	}
+}

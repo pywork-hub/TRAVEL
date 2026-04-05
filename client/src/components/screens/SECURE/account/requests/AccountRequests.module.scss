@@ -1,0 +1,114 @@
+.section {
+	@apply py-14;
+}
+.wrapper {
+	@apply flex items-start gap-6;
+}
+.container {
+	@apply w-full flex items-center justify-center;
+	height: 400px;
+}
+.loader {
+	@apply block min-w-10 max-w-10 min-h-10 max-h-10;
+	border-width: 5px;
+	border-color: #e6e6e6;
+	border-left-color: #326bff;
+}
+.empty {
+	@apply leading-xl;
+}
+.dashboard {
+	@apply w-full;
+}
+.heading {
+	@apply font-semibold mb-4;
+	font-size: 24px;
+}
+.tabs {
+	@apply w-fit h-12 flex border mb-4 rounded-full;
+	border-color: #dedddd;
+}
+.tab {
+	@apply px-10 flex items-center justify-center font-medium rounded-full transition-colors;
+	font-size: 15px;
+
+	&.current {
+		@apply bg-blue text-white;
+	}
+
+	&:not(.current):hover {
+		@apply text-blue;
+	}
+}
+.request {
+	@apply mt-5;
+}
+.more {
+	@apply btn-blue w-fit px-10 mt-6 mx-auto font-medium rounded-full gap-2.5;
+	min-width: 250px;
+	height: 50px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+
+	.loader {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6;
+		border-width: 3px;
+		border-left-color: #102752;
+	}
+}
+
+@media (max-width: 1300px) {
+	.heading {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		@apply flex-col;
+	}
+}
+
+@media (max-width: 1000px) {
+	.tab {
+		@apply px-6;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 20px;
+	}
+	.tabs {
+		@apply w-full h-auto flex-wrap;
+		border-radius: 15px;
+	}
+	.item {
+		@apply w-1/2 h-12;
+	}
+	.tab {
+		@apply w-full;
+		font-size: 14px;
+		border-radius: 10px;
+	}
+}
+
+@media (max-width: 600px) {
+	.section {
+		@apply py-10;
+	}
+	.heading {
+		font-size: 18px;
+	}
+	.more {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 500px) {
+	.item {
+		@apply w-full;
+	}
+}

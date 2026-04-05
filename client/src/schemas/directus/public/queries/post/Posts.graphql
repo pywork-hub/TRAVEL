@@ -1,0 +1,10 @@
+#import "../../../fragments/post/BlogPost.graphql"
+
+query Posts($offset: Int!, $filter: posts_filter) {
+	posts(filter: $filter, limit: 10, offset: $offset, sort: "created_at") {
+		...BlogPost
+	}
+	allPosts: posts(filter: $filter) {
+		id
+	}
+}

@@ -1,0 +1,13 @@
+mutation EditProfile($input: EditProfileInput!) {
+	editProfile(input: $input) {
+		first_name
+		last_name
+		whatsapp
+		max
+		telegram
+		website
+		avatar {
+			filename_disk
+		}
+	}
+}

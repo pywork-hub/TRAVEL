@@ -1,0 +1,86 @@
+query HomePage(
+	$subdomain: String!
+	$currentMonth: GraphQLStringOrFloat!
+	$currentYear: GraphQLStringOrFloat!
+	$nextYear: GraphQLStringOrFloat!
+	$now: String!
+) {
+	websites(filter: { subdomain: { _eq: $subdomain } }) {
+		property(filter: { paid_until: { _gte: $now } }) {
+			id
+			name
+			description
+			arrival_func {
+				hour
+				minute
+			}
+			departure_func {
+				hour
+				minute
+			}
+			accept_children
+			accept_animals
+			accept_smoking
+			prepayment
+			cancellation_policy
+			location {
+				full_address
+				lat
+				lng
+			}
+			banner {
+				...Image
+			}
+			files {
+				directus_files_id {
+					...Image
+				}
+			}
+			category {
+				name_singular
+			}
+			owner {
+				phone
+			}
+			rooms(limit: 10, offset: 0) {
+				...Room
+				prices(filter: { year: { _gte: $currentYear } }, sort: "month") {
+					price
+					month
+					year
+				}
+			}
+			allRooms: rooms {
+				name
+				prices(
+					filter: {
+						_or: [
+							{ year: { _eq: $currentYear }, month: { _gte: $currentMonth } }
+							{ year: { _eq: $nextYear } }
+						]
+					}
+					sort: ["year", "month"]
+				) {
+					price
+					month
+					year
+				}
+			}
+			rooms_func {
+				count
+			}
+			features {
+				property_features_item_id {
+					name
+					icon
+					group_id {
+						name
+					}
+				}
+			}
+			faq {
+				...Accordion
+			}
+		}
+	}
+}

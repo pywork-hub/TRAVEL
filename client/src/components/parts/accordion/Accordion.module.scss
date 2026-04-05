@@ -1,0 +1,73 @@
+.accordion {
+	@apply flex-col border;
+	border-radius: 20px;
+	border-color: #e5e5e5;
+
+	&.opened {
+		@apply bg-blue/10;
+
+		.toggle > svg {
+			@apply rotate-180;
+		}
+	}
+}
+.toggle,
+.description {
+	@apply px-8;
+}
+.toggle {
+	@apply text-left w-full flex items-center justify-between gap-10 py-5;
+	border-radius: inherit;
+
+	> svg {
+		@apply w-8 h-8 stroke-blue transition-transform;
+		stroke-width: 1.5px;
+	}
+}
+.heading {
+	@apply font-semibold;
+	font-size: 18px;
+}
+.description {
+	@apply animate-fade leading-xl pb-5;
+}
+
+@media (max-width: 1000px) {
+	.heading {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 16px;
+	}
+	.description {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 600px) {
+	.accordion {
+		@apply border-x-0 rounded-none;
+
+		&.opened {
+			@apply bg-transparent;
+		}
+
+		& + .accordion {
+			@apply border-t-0;
+		}
+	}
+	.toggle {
+		@apply gap-5 py-4;
+
+		> svg {
+			@apply w-7 h-7;
+		}
+	}
+	.toggle,
+	.description {
+		@apply px-0;
+	}
+}
